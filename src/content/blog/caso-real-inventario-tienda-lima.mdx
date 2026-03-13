@@ -1,0 +1,116 @@
+---
+draft: false
+title: 'Caso real: Cómo automatizamos el inventario de una tienda en Lima'
+description: 'Estudio de caso detallado sobre la transformación digital de una boutique local. De hojas de cálculo manuales a un sistema de gestión inteligente.'
+date: '2026-03-10'
+updatedDate: '2026-03-10'
+featured: false
+category: 'Casos de Éxito'
+readingTime: 11
+author: 'Tinya Code Team'
+tags: ['caso-de-exito', 'inventario', 'automatización', 'pymes', 'lima']
+
+# Array de imágenes
+images:
+  - src: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2048&auto=format&fit=crop'
+    alt: 'Gestión profesional de inventario en una boutique moderna'
+    caption: 'La tecnología permite a los dueños de negocio recuperar el control total de sus activos.'
+    hero: true
+  - src: '/images/blog/inventory-dashboard.png'
+    alt: 'Panel de control de inventario automatizado en tiempo real'
+    caption: 'Resultados medibles: menos errores, más rentabilidad.'
+    hero: false
+  - src: '/images/blog/appscript-v1.png'
+    alt: 'Interfaz de usuario del sistema de gestión de stock personalizado'
+    caption: 'Herramientas diseñadas específicamente para el mercado local.'
+    hero: false
+
+# SEO adicional
+seoTitle: 'Estudio de Caso: Automatización de Inventarios para Retail en Perú'
+canonicalUrl: ''
+---
+
+# Caso real: Cómo automatizamos el inventario de una tienda en Lima
+
+Gestionar una tienda de retail en una ciudad tan competitiva como Lima no es tarea fácil. Entre la atención al cliente, la gestión de proveedores y la logística de entrega, el inventario suele convertirse en el "dolor de cabeza" silencioso que drena la rentabilidad. En este artículo, compartiremos la historia de uno de nuestros clientes, una boutique de diseño independiente en Miraflores, y cómo pasaron del caos manual a una eficiencia impecable.
+
+Este no es solo un relato de software; es una demostración de cómo la tecnología aplicada con sentido común puede liberar a un equipo de las tareas más tediosas y propensas a errores, permitiéndoles enfocarse en lo que realmente importa: la experiencia del cliente y el crecimiento de la marca.
+
+## El problema que todos conocen: El "Stock Fantasma" y las horas perdidas
+
+Cuando conocimos a "Boutique L" (nombre protegido), su sistema de inventario era una combinación de cuadernos físicos y una hoja de Excel que solo una persona sabía usar. El resultado era predecible: el "stock fantasma". Clientes veían un producto en Instagram, escribían por WhatsApp, el vendedor confirmaba la existencia basándose en su memoria, pero al momento de empacar para el envío... el producto no estaba.
+
+Este desajuste no solo generaba devoluciones y clientes molestos, sino que obligaba al equipo a realizar inventarios físicos completos cada domingo por la noche, sacrificando el descanso y la moral del personal. El dueño de la tienda se sentía "atrapado" en la operación, sin poder viajar o delegar tareas críticas porque solo él tenía el control real de lo que entraba y salía.
+
+## Solución paso a paso: Implementando un Sistema de Gestión Inteligente
+
+En **Tinya Code**, no propusimos comprar un software complejo de miles de dólares. En su lugar, diseñamos una solución a medida utilizando el ecosistema que ellos ya conocían, pero repotenciado con automatización.
+
+### Paso 1: Digitalización con Escaneo Móvil
+
+Eliminamos la necesidad de tipear códigos. Implementamos una interfaz web sencilla que convertía cualquier smartphone del equipo en un escáner de códigos de barras. Cada vez que llegaba mercadería nueva o se realizaba una venta, el personal solo tenía que escanear el código y la base de datos se actualizaba en tiempo real.
+
+### Paso 2: La Lógica de Alerta de Reabastecimiento
+
+Creamos un "cerebro" en Google Apps Script que analizaba el ritmo de ventas de cada prenda. Si un modelo popular llegaba a su punto crítico (por ejemplo, solo quedan 3 unidades), el sistema enviaba automáticamente una notificación al dueño y al proveedor con el pedido sugerido.
+
+```javascript
+/**
+ * Verifica niveles de stock y notifica si están por debajo del mínimo.
+ */
+function verificarStockBajo() {
+  const hojaInventario = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Inventario");
+  const datos = hojaInventario.getDataRange().getValues();
+  const alertas = [];
+
+  // Empezamos desde la segunda fila (omitir encabezados)
+  for (let i = 1; i < datos.length; i++) {
+    const sku = datos[i][0];
+    const descripcion = datos[i][1];
+    const stockActual = datos[i][5];
+    const stockMinimo = datos[i][6];
+
+    if (stockActual <= stockMinimo) {
+      alertas.push(`${descripcion} (SKU: ${sku}) - Stock actual: ${stockActual}`);
+    }
+  }
+
+  if (alertas.length > 0) {
+    enviarAlertaGerencia(alertas);
+  }
+}
+```
+
+### Paso 3: Dashboard de Rentabilidad por Producto
+
+Con los datos limpios y automáticos, creamos un panel de control premium. La boutique ahora podía ver, de un vistazo, qué productos eran sus "bestsellers" y cuáles estaban ocupando espacio en el almacén sin rotar. Esto les permitió tomar decisiones agresivas de liquidación para liberar capital.
+
+## Resultado real: De 10 horas a 15 minutos
+
+La transformación de Boutique L fue radical y medible en los primeros 60 días de implementación.
+
+**Los números hablan por sí solos:**
+- **Tiempo de Inventario:** Pasaron de 10 horas semanales a **15 minutos** de verificación diaria.
+- **Precisión de Stock:** Subieron del 85% al **99.8%** de coincidencia entre sistema y físico.
+- **Ahorro Operativo:** Recuperaron el equivalente a **un mes de sueldo** técnico al año solo en reducción de horas hombre desperdiciadas y eliminación de errores de envío.
+
+Pero el mayor beneficio no fue numérico: fue la paz mental del dueño. Por primera vez en tres años, pudo tomarse una semana de vacaciones sabiendo que el sistema le avisaría al celular si algo necesitaba su atención urgente.
+
+## Preguntas frecuentes
+
+**¿Es muy caro implementar algo así?**
+Para nada. Al ser una solución basada en herramientas escalables, el costo se centra en el diseño e implementación inicial. No hay licencias "por usuario" que ahoguen el presupuesto de una tienda pequeña o mediana.
+
+**¿Mi personal necesita ser muy tecnológico para usarlo?**
+Diseñamos pensando en la simplicidad. Si tu equipo sabe usar WhatsApp e Instagram, sabe usar nuestra interfaz de escaneo. El entrenamiento dura menos de una hora.
+
+**¿Se puede integrar con mi facturación electrónica?**
+Sí. Podemos conectar el sistema para que, al emitirse una boleta o factura, el stock se descuente automáticamente, manteniendo todo el ecosistema de tu negocio sincronizado.
+
+## Conclusión: La automatización es el gran igualador
+
+Este caso de éxito demuestra que una PYME en Lima puede tener procesos tan eficientes como los de una gran cadena comercial sin necesidad de presupuestos millonarios. La automatización de inventarios es el primer paso para profesionalizar un negocio y prepararlo para el crecimiento real.
+
+En **Tinya Code**, nos apasiona ver cómo nuestras líneas de código se convierten en horas de descanso y en mayor rentabilidad para los empresarios locales.
+
+¿Sientes que el inventario está frenando tu negocio? [Hablemos hoy mismo](https://tinyacode.com/contacto) y empecemos a escribir tu propia historia de éxito.

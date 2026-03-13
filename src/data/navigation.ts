@@ -91,10 +91,7 @@ export const navLinks: NavLink[] = [
       },
     ],
   },
-  {
-    text: "Portafolio",
-    href: "/portfolio",
-  },
+ */
   {
     text: "Nosotros",
     href: "/about",
@@ -123,7 +120,11 @@ export const navLinks: NavLink[] = [
   {
     text: "Blog",
     href: "/blog",
-  },*/
+  },
+   {
+    text: "Portafolio",
+    href: "/portfolio",
+  },
   {
     text: "Solicitar propuesta",
     href: "/contact",

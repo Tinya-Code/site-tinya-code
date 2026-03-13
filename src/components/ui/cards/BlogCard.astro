@@ -8,74 +8,73 @@ interface Props {
 }
 
 const { post, featured: featuredProp } = Astro.props;
-const { category, readingTime, title, date, heroImage } = post.data;
+const { category, readingTime, title, date, images } = post.data;
 const featured = featuredProp ?? post.data.featured;
+
+// Get the hero image or the first image
+const displayImage = images?.find((img) => img.hero) || images?.[0] || { src: "/generico.jpeg", alt: title };
 ---
 
 <article
   class:list={[
-    "group relative overflow-hidden transition-all duration-500 rounded-sm border border-white/10",
-    featured ? "blog-bento-featured" : "blog-bento-secondary",
-    "flex flex-col md:block",
+    "group relative overflow-hidden transition-all duration-500 rounded-sm border border-gray-light bg-white",
+    featured ? "md:col-span-2 lg:col-span-2" : "col-span-1",
+    "flex flex-col",
   ]}
 >
-  <a href={`/blog/${post.id}/`} class="block w-full h-full relative">
+  <a href={`/blog/${post.id}/`} class="block w-full h-full">
     <!-- Image -->
     <div
       class:list={[
-        featured ? "aspect-square md:aspect-auto" : "aspect-video md:aspect-auto",
+        "relative overflow-hidden",
+        featured ? "aspect-[16/9] md:aspect-video" : "aspect-video",
       ]}
     >
       <img
-        src={heroImage || "/generico.jpeg"}
-        alt={title}
-        width={featured ? 1200 : 800}
-        height={featured ? 800 : 600}
+        src={displayImage.src}
+        alt={displayImage.alt || title}
         loading={featured ? "eager" : "lazy"}
         decoding="async"
         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
 
-      <!-- Gradient Overlay -->
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"
+      <!-- Category Tag -->
+      <span
+        class="absolute top-4 left-4 z-10 font-rader text-[10px] font-bold italic uppercase tracking-widest bg-brand text-white px-3 py-1 rounded-sm shadow-sm"
       >
-      </div>
+        {category}
+      </span>
     </div>
 
-    <!-- Category Tag -->
-    <span
-      class="absolute top-6 left-6 z-10 badge-accent bg-white/10 backdrop-blur-md text-white border border-white/20 text-[10px] py-1 px-3"
-    >
-      {category}
-    </span>
-
     <!-- Content -->
-    <div class="absolute inset-0 p-6 md:p-8 flex flex-col justify-end">
-      <div
-        class="space-y-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-500"
-      >
-        <h3
-          class:list={[
-            "font-poppins font-bold text-white tracking-tight leading-tight",
-            featured ? "text-2xl md:text-3xl" : "text-lg md:text-xl",
-          ]}
-        >
-          {title}
-        </h3>
-
-        <div
-          class="flex items-center gap-4 font-poppins text-[10px] font-medium text-white/60 uppercase tracking-widest"
-        >
-          <div class="flex items-center gap-1.5">
-            <Icon name="mdi:calendar-month-outline" size={4} />
-            {date.toLocaleDateString("es-PE", { month: "short", year: "numeric" })}
-          </div>
-          <div class="flex items-center gap-1.5">
-            <Icon name="mdi:clock-outline" size={4} />
-            {readingTime} min lectura
-          </div>
+    <div class="p-6 flex flex-col flex-grow">
+      <div class="flex items-center gap-4 font-poppins text-xs text-gray mb-3 uppercase tracking-widest">
+        <div class="flex items-center gap-1.5 font-medium">
+          <Icon name="mdi:calendar-month-outline" size={4} />
+          {date.toLocaleDateString("es-PE", { day: "2-digit", month: "short", year: "numeric" })}
         </div>
+        <div class="flex items-center gap-1.5 font-medium">
+          <Icon name="mdi:clock-outline" size={4} />
+          {readingTime} min
+        </div>
+      </div>
+
+      <h3
+        class:list={[
+          "font-poppins font-bold text-dark leading-snug group-hover:text-brand transition-colors duration-300",
+          featured ? "text-2xl md:text-3xl" : "text-xl",
+        ]}
+      >
+        {title}
+      </h3>
+      
+      <p class="mt-3 text-sm text-gray font-poppins line-clamp-2">
+        {post.data.description}
+      </p>
+
+      <div class="mt-auto pt-6 flex items-center gap-2 text-brand font-poppins text-xs font-bold uppercase tracking-widest group-hover:gap-3 transition-all duration-300">
+        Leer artículo
+        <Icon name="mdi:arrow-right" size={4} />
       </div>
     </div>
   </a>

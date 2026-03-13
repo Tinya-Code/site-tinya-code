@@ -1,5 +1,6 @@
 /* typography.css */
 
+@reference "./theme.css";
 @layer components {
   /* ── Tipografía Normalizada ── */
 

@@ -9,6 +9,7 @@ interface Props {
   direction?: "left" | "right";
   speed?: number;
   imageClass?: string;
+  group?: string;
 }
 
 const { 
@@ -16,7 +17,8 @@ const {
   layout = "grid", 
   direction = "left", 
   speed = 40,
-  imageClass = ""
+  imageClass = "",
+  group = "gallery"
 } = Astro.props;
 
 // Quadruplicate images for ultra-wide screen safety and seamless looping
@@ -31,6 +33,7 @@ const marqueeImages = [...images, ...images, ...images, ...images];
           <div 
             class="relative aspect-video rounded-sm overflow-hidden border border-gray-light bg-light/50 group cursor-zoom-in"
             data-image-modal="project-zoom"
+            data-group={group}
             data-src={img.src}
             data-alt={img.alt || `Proyecto ${index + 1}`}
             data-caption={img.caption}
@@ -82,6 +85,7 @@ const marqueeImages = [...images, ...images, ...images, ...images];
             <div 
               class="w-[280px] md:w-[450px] aspect-video rounded-sm overflow-hidden border border-gray-light bg-light/50 flex-shrink-0 cursor-zoom-in relative group"
               data-image-modal="project-zoom"
+              data-group={group}
               data-src={img.src}
               data-alt={img.alt || `Proyecto ${index + 1}`}
               data-caption={img.caption}

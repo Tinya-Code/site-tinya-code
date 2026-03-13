@@ -1,15 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import BlogFeed from "@/components/smart/BlogFeed.astro";
-import { getCollection } from "astro:content";
 import { siteConfig } from "@/data/siteConfig";
+import PageHero from "@/components/ui/sections/PageHero.astro";
 
 const blogLabels = siteConfig.pages.blog;
-
-const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-console.log("DEBUG: Posts found in index.astro:", posts.length);
 
 const seo = {
   title: `Blog — Tinya Code`,
@@ -19,19 +14,32 @@ const seo = {
 ---
 
 <BaseLayout {...seo}>
-  <section class="section-base section-light">
-    <div class="container-main text-center">
-      <div class="mb-12">
-        <h1 class="titulo-hero mb-4">{blogLabels.title}</h1>
-        <p class="subtitulo mx-auto">{blogLabels.subtitle}</p>
-      </div>
+
+    <PageHero
+  categoryLabel="Blog"
+  title={blogLabels.title}
+  subtitle={blogLabels.subtitle}
+  align="center"
+>
+</PageHero>
+
+  <!-- Feed Section -->
+  <section class="section-base section-white pb-32">
+    <div class="container-main">
+      <BlogFeed />
     </div>
   </section>
 
-
-  <section class="section-base section-white">
-    <div class="container-main">
-      <BlogFeed />
+  <!-- Newsletter/Contact Section placeholder if needed -->
+  <section class="section-base section-light py-24 border-t border-gray-light/20">
+    <div class="container-main text-center">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold text-dark italic mb-6">Transforma tu presencia digital</h2>
+        <p class="font-poppins text-gray mb-10">
+          Recibe asesoría experta y descubre cómo las tecnologías modernas pueden potenciar el crecimiento de tu negocio en Perú.
+        </p>
+        <a href="/contacto" class="btn-primary">Hablemos de tu proyecto</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

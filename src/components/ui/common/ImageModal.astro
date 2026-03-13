@@ -25,14 +25,38 @@ const { id } = Astro.props;
         <Icon name="mdi:close" size={8} />
       </button>
 
-      <img
-        id={`${id}-img`}
-        src=""
-        alt=""
-        class="max-w-full max-h-[85vh] object-contain shadow-2xl rounded-sm animate-in zoom-in duration-300"
-      />
-      
-      <p id={`${id}-caption`} class="text-white/80 font-poppins text-sm text-center max-w-2xl"></p>
+      {/* Navigation Buttons */}
+      <div class="nav-controls absolute inset-y-0 -inset-x-4 md:-inset-x-16 flex items-center justify-between pointer-events-none z-20">
+        <button
+          id={`${id}-prev`}
+          type="button"
+          class="nav-btn p-2 text-white/40 hover:text-white transition-all focus:outline-none pointer-events-auto disabled:opacity-0 disabled:pointer-events-none"
+          aria-label="Anterior imagen"
+        >
+          <Icon name="mdi:chevron-left" size={12} />
+        </button>
+        <button
+          id={`${id}-next`}
+          type="button"
+          class="nav-btn p-2 text-white/40 hover:text-white transition-all focus:outline-none pointer-events-auto disabled:opacity-0 disabled:pointer-events-none"
+          aria-label="Siguiente imagen"
+        >
+          <Icon name="mdi:chevron-right" size={12} />
+        </button>
+      </div>
+
+      <div class="relative w-full flex flex-col items-center">
+        <img
+          id={`${id}-img`}
+          src=""
+          alt=""
+          class="max-w-full max-h-[85vh] object-contain shadow-2xl rounded-sm animate-in zoom-in duration-300"
+        />
+        <p id={`${id}-caption`} class="mt-4 text-white/80 font-poppins text-sm text-center max-w-2xl"></p>
+      </div>
+
+      {/* Counter */}
+      <div id={`${id}-counter`} class="text-white/40 font-poppins text-[10px] font-bold tracking-widest uppercase mt-2"></div>
     </div>
   </div>
 </dialog>
@@ -53,34 +77,111 @@ const { id } = Astro.props;
     from { opacity: 0; }
     to { opacity: 1; }
   }
+
+  .nav-btn {
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+  }
 </style>
 
 <script is:inline>
   function initImageModal() {
+    const modalGroups = {};
+    let currentGroup = [];
+    let currentIndex = -1;
+    let activeModalId = '';
+
+    function updateModalContent() {
+      if (currentIndex < 0 || !activeModalId) return;
+      
+      const modal = document.getElementById(activeModalId);
+      const img = document.getElementById(`${activeModalId}-img`);
+      const captionEl = document.getElementById(`${activeModalId}-caption`);
+      const counterEl = document.getElementById(`${activeModalId}-counter`);
+      const prevBtn = document.getElementById(`${activeModalId}-prev`);
+      const nextBtn = document.getElementById(`${activeModalId}-next`);
+
+      const data = currentGroup[currentIndex];
+      
+      if (img) {
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = data.src;
+          img.alt = data.alt || '';
+          img.style.opacity = '1';
+        }, 150);
+      }
+      
+      if (captionEl) captionEl.textContent = data.caption || '';
+      if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${currentGroup.length}`;
+      
+      if (prevBtn) prevBtn.disabled = currentGroup.length <= 1;
+      if (nextBtn) nextBtn.disabled = currentGroup.length <= 1;
+    }
+
+    function navigate(direction) {
+      if (currentGroup.length <= 1) return;
+      currentIndex = (currentIndex + direction + currentGroup.length) % currentGroup.length;
+      updateModalContent();
+    }
+
+    // Identify all triggers and group them
     const triggers = document.querySelectorAll('[data-image-modal]');
-    const closeTriggers = document.querySelectorAll('.close-trigger');
-
     triggers.forEach(trigger => {
-      trigger.addEventListener('click', (e) => {
-        const modalId = trigger.getAttribute('data-image-modal');
-        const src = trigger.getAttribute('data-src');
-        const alt = trigger.getAttribute('data-alt') || '';
-        const caption = trigger.getAttribute('data-caption') || '';
+      const modalId = trigger.getAttribute('data-image-modal');
+      const groupName = trigger.getAttribute('data-group') || 'default';
+      const key = `${modalId}-${groupName}`;
 
+      if (!modalGroups[key]) modalGroups[key] = [];
+      
+      const item = {
+        src: trigger.getAttribute('data-src'),
+        alt: trigger.getAttribute('data-alt'),
+        caption: trigger.getAttribute('data-caption'),
+        trigger: trigger
+      };
+      
+      modalGroups[key].push(item);
+
+      trigger.addEventListener('click', () => {
+        activeModalId = modalId;
+        currentGroup = modalGroups[key];
+        currentIndex = currentGroup.findIndex(i => i.trigger === trigger);
+        
         const modal = document.getElementById(modalId);
-        const img = document.getElementById(`${modalId}-img`);
-        const captionEl = document.getElementById(`${modalId}-caption`);
-
-        if (modal && img) {
-          img.src = src;
-          img.alt = alt;
-          if (captionEl) captionEl.textContent = caption;
+        if (modal) {
+          updateModalContent();
           modal.showModal();
           document.body.style.overflow = 'hidden';
         }
       });
     });
 
+    // Global navigation listeners
+    document.querySelectorAll('.image-modal').forEach(modal => {
+      const modalId = modal.id;
+      const prevBtn = document.getElementById(`${modalId}-prev`);
+      const nextBtn = document.getElementById(`${modalId}-next`);
+
+      prevBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navigate(-1);
+      });
+      nextBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navigate(1);
+      });
+
+      modal.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') navigate(-1);
+        if (e.key === 'ArrowRight') navigate(1);
+        if (e.key === 'Escape') {
+          modal.close();
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    const closeTriggers = document.querySelectorAll('.close-trigger');
     closeTriggers.forEach(btn => {
       btn.addEventListener('click', () => {
         const modal = btn.closest('dialog');
@@ -92,6 +193,7 @@ const { id } = Astro.props;
     });
   }
 
+  // Run on load and after swap
   initImageModal();
   document.addEventListener('astro:after-swap', initImageModal);
 </script>

@@ -1,42 +1,126 @@
 ---
- /* removed */ ;
-import "@/styles/global.css";
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
-
+import ProjectGallery from "@/components/ui/gallery/ProjectGallery.astro";
+import Icon from "@/components/ui/common/Icon.astro";
+import ImageModal from "@/components/ui/common/ImageModal.astro";
+import BlogContentFormatter from "@/components/ui/common/BlogContentFormatter.astro";
+import "@/styles/blog.css";
 type Props = CollectionEntry<"blog">["data"];
 
-const { title, description, date, updatedDate, heroImage } = Astro.props;
+const { title, description, date, updatedDate, images, author, readingTime, category } = Astro.props;
+
+// Find hero image
+const heroImage = images?.find(img => img.hero) || images?.[0];
+// Find supplementary images
+const supplementaryImages = images?.filter(img => !img.hero);
 ---
 
-<BaseLayout title={title} description={description} ogImage={heroImage} ogType="article">
-  <article class="container-main py-12">
-    <div class="hero-image mb-8 rounded-sm overflow-hidden">
-      {
-        heroImage && (
-          <img width={1020} height={510} src={heroImage} alt={title} class="w-full h-auto" />
-        )
-      }
-    </div>
-    <div class="prose max-w-none">
-      <div class="title mb-8">
-        <div class="date text-gray text-sm mb-2">
-          <FormattedDate date={date} />
-          {
-            updatedDate && (
-              <div class="last-updated-on italic">
-                Última actualización: <FormattedDate date={updatedDate} />
+<BaseLayout title={title} description={description} ogImage={heroImage?.src} ogType="article">
+  <article class="relative">
+    {/* Hero Section */}
+    <header class="section-base section-light overflow-hidden pt-12 pb-16 md:pt-22 md:pb-32">
+      <div class="container-main">
+        <div class="max-w-4xl mx-auto">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="font-poppins text-[10px] font-bold uppercase tracking-widest bg-brand text-white px-3 py-1 rounded-sm">
+              {category}
+            </span>
+            <div class="h-px w-8 bg-brand/30"></div>
+            <span class="font-poppins text-[10px] font-bold uppercase tracking-widest text-gray">
+              {readingTime} min lectura
+            </span>
+          </div>
+
+          <h1 class="titulo-hero mb-8 text-balance">
+            {title}
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-6 text-sm font-poppins text-gray pb-8 border-b border-gray-light/30">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-dark">{author}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icon name="mdi:calendar-month-outline" size={4} />
+              <FormattedDate date={date} />
+            </div>
+            {updatedDate && (
+              <div class="flex items-center gap-2 italic">
+                <span>Actualizado:</span>
+                <FormattedDate date={updatedDate} />
               </div>
-            )
-          }
+            )}
+          </div>
         </div>
-        <h1 class="text-4xl md:text-5xl font-poppins font-extrabold text-dark italic leading-tight">
-          {title}
-        </h1>
-        <hr class="my-8 border-gray-light/20" />
       </div>
-      <slot />
+    </header>
+
+    {/* Featured Image */}
+    <div class="container-main -mt-12 md:-mt-24 relative z-10">
+      <div 
+        class="aspect-video md:aspect-[21/9] rounded-sm overflow-hidden border border-gray-light bg-light shadow-xl cursor-zoom-in group-image"
+        data-image-modal="project-zoom"
+        data-group="blog-post"
+        data-src={heroImage?.src}
+        data-alt={heroImage?.alt || title}
+        data-caption={heroImage?.caption}
+      >
+        {heroImage && (
+          <img 
+            src={heroImage.src} 
+            alt={heroImage.alt || title} 
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+            loading="eager"
+          />
+        )}
+      </div>
+      {heroImage?.caption && (
+        <p class="mt-4 text-center font-poppins text-xs text-gray italic">
+          {heroImage.caption}
+        </p>
+      )}
+    </div>
+
+    {/* Content */}
+    <div class="section-base section-white pt-16 pb-24">
+      <div class="container-main">
+        <div class="max-w-3xl mx-auto prose prose-tinya">
+          <BlogContentFormatter>
+            <slot />
+          </BlogContentFormatter>
+        </div>
+
+        {/* Supplementary Gallery */}
+        {supplementaryImages && supplementaryImages.length > 0 && (
+          <div class="mt-24">
+            <div class="text-center mb-12">
+              <h2 class="text-2xl font-poppins font-bold text-dark italic">Galería del artículo</h2>
+              <div class="h-1 w-12 bg-accent mx-auto mt-4"></div>
+            </div>
+            <ProjectGallery images={supplementaryImages} layout="grid" group="blog-post" />
+          </div>
+        )}
+
+        {/* CTA Section */}
+        <div class="mt-24 p-8 md:p-12 rounded-sm bg-dark text-white relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-brand/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+          <div class="relative z-10 max-w-2xl">
+            <h3 class="text-2xl md:text-3xl font-poppins font-bold mb-4">¿Buscas resultados similares para tu negocio?</h3>
+            <p class="text-white/70 font-poppins mb-8">
+              En Tinya Code transformamos la presencia digital de empresas peruanas con tecnología de alto impacto. Hablemos sobre tu próximo proyecto.
+            </p>
+            <a href="/contact" class="btn-primary inline-flex items-center gap-2">
+              Agendar consultoría gratuita
+              <Icon name="mdi:arrow-right" size={5} />
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </article>
+  
+  <ImageModal id="project-zoom" />
 </BaseLayout>
+
+

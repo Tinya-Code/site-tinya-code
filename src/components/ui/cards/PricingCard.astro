@@ -31,7 +31,7 @@ const formatPrice = (p: number | string) => {
 
 <div
   class:list={[
-    "pricing-card relative flex flex-col h-full bg-white rounded-sm transition-all duration-500",
+    "pricing-card relative  flex flex-col h-full bg-white rounded-sm transition-all duration-500",
     featured
       ? "pricing-card--featured border-2 border-brand z-10 lg:-mt-6 lg:mb-6 shadow-sm"
       : "border border-gray-light",
@@ -48,13 +48,13 @@ const formatPrice = (p: number | string) => {
     )
   }
 
-  <div class="p-6 flex flex-col h-full">
+  <div class="p-6 flex overflow-hidden flex-col h-full">
     <div class="mb-6">
       <h3 class="font-rader  italic  text-4xl text-center text-dark mb-2">{name}</h3>
       <p class="font-poppins text-sm text-gray leading-relaxed">{description}</p>
     </div>
 
-    <div class="mb-8">
+    <div class="mb-8 ">
       <div class="flex items-baseline gap-1">
         <span
           class="pricing-card__price font-rader text-4xl italic text-dark transition-all duration-300"
@@ -63,14 +63,18 @@ const formatPrice = (p: number | string) => {
         </span>
         <span class="pricing-card__period text-sm font-medium text-dark/40 flex items-center gap-1">
           /{period}
-          {period === "pago único" && (
+
+        </span>
+      </div>
+         <div class="mx-auto w-5   ">
+               {period === "pago único" && (
             <Tooltip text="Inversión total por el proyecto completado. Sin mensualidades." iconSize={3} />
           )}
           {period === "proyecto" && (
             <Tooltip text="El costo final depende de la complejidad y requerimientos específicos." iconSize={3} />
           )}
-        </span>
-      </div>
+         </div>
+ 
       {
         !hideDiscount && typeof priceFull === "number" && priceFull > 0 && (
           <p class="pricing-card__annual-note text-xs text-brand font-semibold mt-1 opacity-0 transition-opacity duration-300">

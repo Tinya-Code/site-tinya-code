@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
-import BlogLayout from "@/layouts/BlogLayout.astro";
+import BlogPost from "@/layouts/BlogPost.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -16,13 +16,9 @@ type Props = CollectionEntry<"blog">;
 const post = Astro.props;
 const { Content } = await render(post);
 
-// Fetch related posts
-const allPosts = await getCollection("blog", ({ data }) => !data.draft);
-const relatedPosts = allPosts
-  .filter((p) => p.id !== post.id && p.data.category === post.data.category)
-  .slice(0, 3);
+// Fetch related posts (optional for now, as BlogPost handles CTA)
 ---
 
-<BlogLayout post={post} relatedPosts={relatedPosts}>
+<BlogPost {...post.data}>
   <Content />
-</BlogLayout>
+</BlogPost>

@@ -3,7 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import PricingSection from "@/components/smart/PricingSection.astro";
 import CallToAction from "@/components/ui/sections/CallToAction.astro";
 import { siteConfig } from "@/data/siteConfig";
-
+import PageHero from "@/components/ui/sections/PageHero.astro";
 const { pricing } = siteConfig.pages;
 
 const seo = {
@@ -15,14 +15,14 @@ const seo = {
 
 <BaseLayout {...seo}>
   {/* 1. Header (bg-light) */}
-  <section class="section-base section-light">
-    <div class="container-main text-center">
-      <div class="mb-12">
-        <h1 class="titulo-hero mb-4">{pricing.title}</h1>
-        <p class="subtitulo mx-auto">{pricing.subtitle}</p>
-      </div>
-    </div>
-  </section>
+
+     <PageHero
+  categoryLabel="Precios"
+  title={pricing.title}
+  subtitle={pricing.subtitle}
+  align="center"
+>
+</PageHero>
 
   {/* 2. Pricing Grid (bg-white) */}
   <section class="section-base section-white">

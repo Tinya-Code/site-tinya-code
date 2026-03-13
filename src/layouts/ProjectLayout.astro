@@ -28,7 +28,7 @@ const seo = {
 ---
 
 <BaseLayout title={seo.title} description={seo.description}>
-  <section class="section-base  section-light">
+  <section class="section-base  pt-8 section-light">
     <article class=" bg-light  mx-auto ">
       <BackButton href="/portfolio" label="Volver a Portafolio" />
 
@@ -120,14 +120,14 @@ const seo = {
           </div>
         </div>
       </header>
-      <main class="bg-white py-4 ">
+      <main class="bg-white  ">
 
                 <BlogContentFormatter blogTerms={blogTerms}>
             <slot />
           </BlogContentFormatter>
 
         {images && images.length > 0 && (
-          <div class="mt-20">
+          <div class="py-12">
             <h2 class="titulo-seccion container-main mb-8 italic">Galería del Proyecto</h2>
             <ProjectGallery 
               images={images} 

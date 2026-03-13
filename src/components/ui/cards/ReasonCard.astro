@@ -1,23 +1,123 @@
 ---
-import Icon from "../common/Icon.astro";
-import type { WithIcon } from "@/types";
+import Icon from "@/components/ui/common/Icon.astro";
 
-interface Props extends WithIcon {
-  title: string;
-  description: string;
+interface Props {
+  percentage: string;
+  headline: string;
+  detail: string;
+  source: string;
+  icon: string;
+  index: number;
 }
 
-const { title, description, icon } = Astro.props;
+const { percentage, headline, detail, source, icon, index } = Astro.props;
+
+// Separate numeric value from suffix (e.g., "58%" -> "58" and "%")
+const match = percentage.match(/^([\d.]+)(.*)$/);
+const numericValue = match ? match[1] : percentage;
+const suffix = match ? match[2] : "";
 ---
 
-<div class="flex items-start gap-4">
-  <Icon name={icon} size={7} class="text-brand mt-0.5 shrink-0" />
-  <div class="space-y-1">
-    <h3 class="font-poppins font-semibold text-base text-dark">
-      {title}
-    </h3>
-    <p class="font-poppins text-sm text-gray leading-relaxed mt-1">
-      {description}
+<div
+  class="group relative flex flex-col gap-4  p-6 sm:p-0
+         opacity-0 translate-x-8
+         transition-all duration-1000 cubic-bezier(0.16, 1, 0.3, 1)
+         data-[visible=true]:opacity-100 data-[visible=true]:translate-x-0"
+  data-reason-card
+  style={`transition-delay: ${index * 150}ms`}
+>
+  {/* Background Decoration (Optional "Ghost" Number) */}
+  <div class="absolute -top-4 -right-2 font-poppins font-black text-9xl text-brand/[0.03] select-none pointer-events-none group-hover:text-brand/[0.05] transition-colors duration-700">
+    {index + 1}
+  </div>
+
+  {/* Metric: Oversized and Bold */}
+  <div class="relative flex items-baseline font-poppins font-black text-brand leading-none tracking-tighter">
+    <span
+      class="text-7xl sm:text-8xl md:text-9xl tabular-nums drop-shadow-sm group-hover:scale-[1.02] transition-transform duration-500 origin-left"
+      data-counter
+      data-target={numericValue}
+    >
+      0
+    </span>
+    {suffix && <span class="text-3xl sm:text-4xl ml-1 font-bold opacity-60 group-hover:opacity-100 transition-opacity duration-500">{suffix}</span>}
+  </div>
+
+  {/* Content Area with accent border */}
+  <div class="relative flex flex-col gap-4 pl-6 border-l-2 border-accent/20 group-hover:border-brand/40 transition-colors duration-500 mt-4">
+    <div class="flex items-center gap-2">
+      <Icon 
+        name={icon} 
+        size={5} 
+        class="text-brand/60 group-hover:text-brand transition-colors duration-300" 
+      />
+      <h3 class="font-poppins font-bold text-lg sm:text-xl text-dark leading-tight">
+        {headline}
+      </h3>
+    </div>
+    
+    <p class="font-poppins text-sm sm:text-base text-gray leading-relaxed max-w-sm">
+      {detail}
     </p>
+
+    {/* Metadata / Source */}
+    <div class="mt-4 flex items-center gap-1.5 opacity-40 group-hover:opacity-60 transition-opacity duration-500">
+      <span class="font-poppins text-[9px] sm:text-[10px] uppercase tracking-widest font-bold">Fuente:</span>
+      <span class="font-poppins text-[9px] sm:text-[10px] italic">
+        {source}
+      </span>
+    </div>
   </div>
 </div>
+
+<script>
+  function animateCounter(el: HTMLElement) {
+    const target = parseFloat(el.dataset.target ?? "0");
+    const isDecimal = el.dataset.target?.includes(".") ?? false;
+    const duration = 2000;
+    const startTime = performance.now();
+
+    function update(currentTime: number) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Ease out expo
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const current = target * eased;
+
+      el.textContent = isDecimal ? current.toFixed(1) : Math.floor(current).toString();
+
+      if (progress < 1) requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  function initReasonCards() {
+    const cards = document.querySelectorAll<HTMLElement>("[data-reason-card]");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            el.dataset.visible = "true";
+
+            const counter = el.querySelector<HTMLElement>("[data-counter]");
+            if (counter) {
+              setTimeout(() => animateCounter(counter), 300);
+            }
+
+            observer.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+  }
+
+  initReasonCards();
+  document.addEventListener("astro:after-swap", initReasonCards);
+</script>

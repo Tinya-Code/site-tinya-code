@@ -1,21 +1,37 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+const imageSchema = z.object({
+  src: z.string(),
+  alt: z.string(),
+  caption: z.string().optional(),
+  hero: z.boolean().default(false),
+});
+
 const blog = defineCollection({
   loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
   schema: () =>
     z.object({
+      draft: z.boolean().default(false),
       title: z.string(),
-      description: z.string(),
+      description: z.string().max(160),
       date: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      heroImage: z.string().optional(),
-      author: z.string().default("Tinya Code"),
-      category: z.string(),
       featured: z.boolean().default(false),
-      readingTime: z.number().optional(),
-      draft: z.boolean().default(false),
-      tags: z.array(z.string()).optional(),
+      category: z.enum([
+        "Automatización",
+        "Desarrollo Web",
+        "Diseño",
+        "Google Workspace",
+        "Tutoriales",
+        "Casos de Éxito",
+      ]),
+      readingTime: z.number(),
+      author: z.string().default("Tinya Code Team"),
+      tags: z.array(z.string()).default([]),
+      images: z.array(imageSchema).min(1),
+      seoTitle: z.string().optional(),
+      canonicalUrl: z.string().optional(),
     }),
 });
 

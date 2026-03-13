@@ -20,11 +20,11 @@ const seo = {
 <BaseLayout {...seo}>
   {/* 1. Hero "About" (bg-light) */}
 
-  <PageHero categoryLabel="Proyectos" title={about.title} subtitle={about.subtitle} align="left" />
+  <PageHero categoryLabel="Nosotros" title={about.title} subtitle={about.subtitle} align="center" />
   {/* 2. Manifest / Philosophy (bg-dark) */}
   <section class="section-base py-4 section-dark relative overflow-hidden">
-    <div class="container-main relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <SectionHeader title={about.philosophy.title} subtitle={about.philosophy.text1} />
+    <div class="container-main relative z-10 grid grid-cols-1 lg:grid-cols-2 md:gap-12 items-center">
+      <SectionHeader  variant = "dark" title={about.philosophy.title} subtitle={about.philosophy.text1} />
       <StatsSection bandera={true} />
     </div>
   </section>

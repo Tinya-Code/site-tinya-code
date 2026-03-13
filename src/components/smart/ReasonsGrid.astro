@@ -1,29 +1,27 @@
 ---
 import { reasons } from "@/data/reasons";
-import ReasonItem from "@/components/ui/common/ReasonItem.astro";
+import ReasonCard from "@/components/ui/cards/ReasonCard.astro";
 ---
 
-<div class="relative w-full">
-
-  <!-- Grid con separadores geométricos -->
-  <ul class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
+<div class="relative w-full  ">
+  {/* Decorative Background Element (Asymmetric accent lines) */}
+  <div class="absolute top-0 left-1/2  -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-accent/20 to-transparent hidden md:block"></div>
+  
+  {/* Dynamic Flow Grid */}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4  md:gap-y-0 md:gap-x-12">
     {
       reasons.map((reason, index) => (
-        <li
-          class="animate-on-scroll relative"
-          style={`transition-delay: ${index * 100}ms`}
-        >
-          <!-- Separador horizontal en mobile para la segunda fila -->
-          {index === 2 && (
-            <div class="hidden sm:block absolute top-0 left-0 right-0 border-t border-gray-100" />
-          )}
-          <ReasonItem {...reason} />
-        </li>
+        <div class={`relative ${index % 2 !== 0 ? 'md:mt-32' : ''}`}>
+          {/* Horizontal Anchor Line */}
+          <div class={`absolute top-1/2 w-12 h-px bg-accent/30 hidden md:block ${index % 2 === 0 ? '-right-6' : '-left-6'}`}></div>
+          
+          <ReasonCard {...reason} index={index} />
+        </div>
       ))
     }
-  </ul>
+  </div>
 
- 
+  {/* Bottom Visual Anchor */}
 
 </div>
 
