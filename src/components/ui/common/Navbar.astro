@@ -30,7 +30,7 @@ function isSubActive(sublinks?: SubLink[]): boolean {
   class="sticky top-0 h-15 md:h-23 z-50 w-full bg-white  transition-all duration-300"
 >
 <section class="w-full h-8 md:flex  items-center bg-black text-sm hidden ">
-  <div class=" w-full h-8 container-main flex items-center justify-start gap-6 py-1">
+  <div class=" w-full h-8 font-semibold container-main flex items-center justify-start gap-6 py-1">
     <!-- Teléfono -->
     <a href={`tel:${contactData.phone}`} class="flex items-center gap-1">
       <Icon name="mdi:phone" class="w-4 h-4 text-white hover:text-blue-400" />
@@ -79,8 +79,8 @@ function isSubActive(sublinks?: SubLink[]): boolean {
             <a
               href={link.href}
               class:list={[
-                link.isCTA ? "btn-primary !px-5 !py-2 !text-xs" : "nav-link",
-                (isActive(link.href) || isSubActive(link.sublinks)) && !link.isCTA ? "nav-link-active" : "",
+                link.isCTA ? "btn-primary !px-5 !py-2 !text-xs" : "nav-link font-semibold",
+                (isActive(link.href) || isSubActive(link.sublinks)) && !link.isCTA ? "nav-link-active " : "",
               ]}
               aria-current={(isActive(link.href) || isSubActive(link.sublinks)) && !link.isCTA ? "page" : undefined}
               aria-haspopup={link.sublinks ? "menu" : undefined}

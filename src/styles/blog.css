@@ -27,9 +27,6 @@
     @apply font-poppins text-base leading-[1.7] text-dark mb-2;
   }
 
-  .prose-blog code {
-    @apply font-mono text-[0.875rem] bg-gray-light text-dark px-[6px] py-[2px] rounded-[2px];
-  }
 
   .prose-blog pre {
     @apply bg-dark text-light p-6 rounded-[2px] overflow-x-auto mb-6;
