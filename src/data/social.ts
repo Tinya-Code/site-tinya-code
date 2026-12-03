@@ -1,7 +1,7 @@
 export const socialLinks = [
   {
     name: "WhatsApp",
-    href: "https://wa.me/51901272739",
+    href: "https://wa.me/51924932128",
     icon: "mdi:whatsapp",
     label: "Contactar por WhatsApp",
   },
@@ -29,5 +29,5 @@ export const contactData = {
   phone: "+51 924 932 128",
   email: "tinyacode@gmail.com",
   address: "Lima, Perú",
-  whatsapp: "+51 901 272 739",
+  whatsapp: "+51 924 932 128",
 };
