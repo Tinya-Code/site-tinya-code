@@ -1,0 +1,13 @@
+---
+import ServicesCatalog from "@/components/ui/sections/ServicesCatalog.astro";
+import { catalogItems } from "@/data/catalog";
+import type { CatalogItem } from "@/data/catalog";
+
+interface Props {
+  items?: CatalogItem[];
+}
+
+const { items = catalogItems } = Astro.props;
+---
+
+<ServicesCatalog items={items} />
