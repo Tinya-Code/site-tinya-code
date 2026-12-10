@@ -23,7 +23,7 @@ const alignClass = align === "left"
 ---
 
 <section class="section-base py-8 section-light">
-  <div class="container-main min-h-60">
+  <div class:list={["container-main", Astro.slots.has("default") ? "min-h-60" : ""]}>
     <div class={`flex flex-col ${alignClass} max-w-3xl ${align === "center" ? "mx-auto" : ""}`}>
 
       {categoryLabel && (

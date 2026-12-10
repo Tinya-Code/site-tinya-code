@@ -1,36 +1,29 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ServicesGrid from "@/components/smart/ServicesGrid.astro";
-import AidaBannerSection from "@/components/smart/AidaBannerSection.astro";
+import ServicesCatalogSection from "@/components/smart/ServicesCatalogSection.astro";
+import CallToAction from "@/components/ui/sections/CallToAction.astro";
 import { siteConfig } from "@/data/siteConfig";
 import PageHero from "@/components/ui/sections/PageHero.astro";
-const { services } = siteConfig.pages;
 
 const seo = {
   title: `Servicios — Tinya Code`,
-  description: `Diseño web, desarrollo de software, tiendas virtuales y automatización con Excel y AppScript para empresas en Lima, Perú.`,
+  description: `Soluciones digitales llave en mano para optimizar la operación diaria de su empresa.`,
   canonical: new URL(Astro.url.pathname, siteConfig.url).toString(),
 };
 ---
 
 <BaseLayout {...seo}>
-  {/* 1. Header (bg-light) */}
-
   <PageHero
-  categoryLabel="Servicios"
-  title={services.title}
-  subtitle={services.subtitle}
-  align="left"
->
-</PageHero>
+    title="Servicios que ofrecemos"
+    subtitle="Soluciones digitales llave en mano para optimizar la operación diaria de su empresa."
+    align="center"
+  />
 
-  {/* 2. Services Grid (bg-white) */}
-  <section class="section-base section-white">
+  <section class="section-base section-light !pt-0">
     <div class="container-main">
-      <ServicesGrid />
+      <ServicesCatalogSection />
     </div>
   </section>
 
-  {/* 3. CTA (bg-brand) */}
-  <AidaBannerSection />
+  <CallToAction {...siteConfig.cta} showDecorations={true} />
 </BaseLayout>
