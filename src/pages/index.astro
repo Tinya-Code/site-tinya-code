@@ -3,14 +3,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionHeader from "@/components/ui/sections/SectionHeader.astro";
 import Hero from "@/components/ui/sections/Hero.astro";
 import { siteConfig } from "@/data/siteConfig";
-import PricingSection from "@/components/smart/PricingSection.astro";
-import ServicesGrid from "@/components/smart/ServicesGrid.astro";
-import ReasonsGrid from "@/components/smart/ReasonsGrid.astro";
-import SectorsGrid from "@/components/smart/SectorsGrid.astro";
-
+import ServicesCatalogSection from "@/components/smart/ServicesCatalogSection.astro";
 import MethodologySection from "@/components/smart/MethodologySection.astro";
 import TestimonialsGrid from "@/components/smart/TestimonialsGrid.astro";
-import StatsSection from "@/components/smart/StatsSection.astro";
 import AidaBannerSection from "@/components/smart/AidaBannerSection.astro";
 import PortfolioGallery from "@/components/smart/PortfolioGallery.astro";
 import ContactSection from "@/components/smart/ContactSection.astro";
@@ -31,74 +26,35 @@ const seo = {
   <!-- 1. Hero Section (bg-light) -->
   <Hero {...siteConfig.hero} />
 
-  <!-- 2. 4 Poderosas Razones (bg-white) -->
-  <section class="section-base section-white">
-    <div class="container-main">
-      <SectionHeader
-        title={siteConfig.home.reasons.title}
-        subtitle={siteConfig.home.reasons.subtitle}
-        variant="white"
-      />
-      <ReasonsGrid />
-    </div>
-  </section>
-
-  <!-- 3. Servicios destacados (bg-light) 
-  <section class="section-base section-light">
-    <div class="container-main">
-      <SectionHeader
-        title={siteConfig.home.services.title}
-        subtitle={siteConfig.home.services.subtitle}
-      />
-      <ServicesGrid />
-    </div>
-  </section>
--->
-  <!-- 4. Por qué elegirnos (bg-white) 
-  <WhyChooseUsSection />
--->
-  <!-- 5. Estadísticas (bg-dark) -->
-  <StatsSection />
-
-  <!-- 6. Metodología (bg-light) -->
+  <!-- Metodología (bg-light) -->
   <MethodologySection />
 
-  <!-- 7. Testimonios destacados (bg-white).      subtitle={siteConfig.home.testimonials.subtitle}  -->
+  <!-- Testimonios destacados (bg-white) -->
   <section class="section-base section-white">
     <div class="container-main">
       <SectionHeader
         title={siteConfig.home.testimonials.title}
-        centered = {true}
+        centered={true}
         variant="white"
       />
       <TestimonialsGrid />
     </div>
   </section>
-  
-  
 
+  <!-- Catálogo de Servicios y Productos (Bento Grid) -->
   <section id="precio" class="section-base section-light">
     <div class="container-main">
-            <SectionHeader
-        title={siteConfig.pages.pricing.title}
-        centered = {true}
-        variant="light"
-      />
-      <PricingSection />
-    </div>
-  </section>
-  <!-- 8. Sectores que Atendemos (bg-light) 
-  <section class="section-base section-light">
-    <div class="container-main">
       <SectionHeader
-        title={siteConfig.home.sectors.title}
-        subtitle={siteConfig.home.sectors.subtitle}
+        title="Servicios que ofrecemos"
+        subtitle="Soluciones digitales llave en mano para optimizar la operación diaria de su empresa."
+        centered={true}
+        variant="white"
       />
-      <SectorsGrid />
+      <ServicesCatalogSection />
     </div>
   </section>
--->
-  <!-- 9. Portafolio destacado (bg-white) -->
+
+  <!-- Portafolio destacado (bg-white) -->
   <section id="portafolio" class="section-base section-white">
     <div class="container-main">
       <SectionHeader
@@ -112,13 +68,14 @@ const seo = {
     </div>
   </section>
 
-  <!-- 10. Últimos artículos (bg-light) -->
+  <!-- Últimos artículos (bg-light) -->
   <LatestBlogPosts background="light" />
 
-  <!-- 10. CTA Final / Aida Banner (bg-brand) -->
-  <AidaBannerSection background = "dark" />
+  <!-- CTA Final / Aida Banner (bg-brand) -->
+  <AidaBannerSection background="dark" />
 
-<FaqAccordion/>
+  <!-- FAQ (bg-white) -->
+  <FaqAccordion />
 
   <ContactSection variant="white" />
 </BaseLayout>

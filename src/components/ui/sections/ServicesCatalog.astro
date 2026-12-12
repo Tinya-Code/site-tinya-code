@@ -1,0 +1,334 @@
+---
+import Icon from "@/components/ui/common/Icon.astro";
+import Modal from "@/components/ui/common/Modal.astro";
+import PricingContactForm from "@/components/ui/sections/PricingContactForm.astro";
+import { siteConfig } from "@/data/siteConfig";
+import { catalogItems, filters } from "@/data/catalog";
+import type { CatalogItem } from "@/data/catalog";
+
+interface Props {
+  items?: CatalogItem[];
+}
+
+const { items = catalogItems } = Astro.props;
+
+const featureText = (f: string | { text: string; tooltip: string }): string =>
+  typeof f === "string" ? f : f.text;
+
+const featureTip = (f: string | { text: string; tooltip: string }): string | undefined =>
+  typeof f === "string" ? undefined : f.tooltip;
+
+const priceLabel = (item: CatalogItem): string => {
+  const { plan } = item;
+  if (typeof plan.priceFull === "string") return plan.priceFull;
+  if (typeof plan.priceSplit === "string") return plan.priceSplit;
+  return `S/ ${plan.priceFull.toLocaleString("es-PE")}`;
+};
+
+const hasDiscount = (item: CatalogItem): boolean => {
+  const { plan } = item;
+  if (plan.hideDiscount) return false;
+  if (typeof plan.priceSplit === "string" || typeof plan.priceFull === "string") return false;
+  return plan.priceSplit > plan.priceFull;
+};
+
+const discountPrice = (item: CatalogItem): string => {
+  const { plan } = item;
+  if (typeof plan.priceSplit === "string") return plan.priceSplit;
+  return `S/ ${plan.priceSplit.toLocaleString("es-PE")}`;
+};
+---
+
+<div class="space-y-12">
+  <!-- Filters (sticky) -->
+  <div
+    class="catalog-filters flex flex-wrap justify-center gap-3 sticky top-15 md:top-23 z-40 bg-light/95 backdrop-blur-sm py-3 -mx-4 px-4"
+    role="tablist"
+    aria-label="Filtrar productos"
+  >
+    {
+      filters.map((filter) => (
+        <button
+          class:list={[
+            "chip-sector filter-btn",
+            filter.id === "all" && "active",
+          ]}
+          data-category={filter.id}
+          role="tab"
+          aria-selected={filter.id === "all" ? "true" : "false"}
+        >
+          <Icon name={filter.icon} size={4} />
+          {filter.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Grid: 2 columns -->
+  <div class="catalog-grid" id="catalog-grid">
+    {
+      items.map((item) => (
+        <article
+          class="catalog-card group relative overflow-hidden rounded-sm border border-gray-light animate-on-scroll"
+          data-group={item.filterGroup}
+          data-id={item.plan.id}
+          style={`transition-delay: ${Math.min(Number(item.number) * 80, 400)}ms`}
+        >
+          {/* Image — top of card */}
+          <div class="catalog-card__media" aria-hidden={item.image ? undefined : "true"}>
+            {item.image ? (
+              <img
+                src={item.image}
+                alt=""
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="catalog-card__img"
+              />
+            ) : (
+              <div class="catalog-card__placeholder absolute inset-0 flex flex-col items-center justify-center gap-3">
+                <Icon name="mdi:image-outline" size={8} class="text-dark/20" />
+                <span class="font-poppins text-[10px] uppercase tracking-widest font-semibold text-dark/30">
+                  Recurso pendiente
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Content */}
+          <div class="catalog-card__content">
+            <h3 class="font-rader font-bold text-2xl tracking-tight mb-2 text-dark">
+              {item.plan.name}
+            </h3>
+            <p class="font-poppins text-sm leading-relaxed text-gray mb-3">
+              {item.plan.description}
+            </p>
+
+            <ul class="catalog-card__features">
+              {item.plan.features.map((f) => (
+                <li
+                  class="flex items-start gap-2 font-poppins text-[13px] text-gray"
+                  title={featureTip(f)}
+                >
+                  <Icon
+                    name="mdi:check"
+                    size={4}
+                    class="text-brand mt-0.5 shrink-0"
+                    ariaHidden={true}
+                  />
+                  <span class="leading-snug">{featureText(f)}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto pt-3 border-t border-gray-light flex flex-col gap-3">
+              <div class="flex flex-col min-w-0">
+                {hasDiscount(item) && (
+                  <span class="font-poppins text-xs line-through text-gray">
+                    {discountPrice(item)}
+                  </span>
+                )}
+                <span class="font-rader italic text-2xl leading-none text-dark">
+                  {priceLabel(item)}
+                </span>
+                <span class="font-poppins text-xs text-gray">{item.plan.period}</span>
+              </div>
+              <button
+                type="button"
+                class="pricing-modal-trigger btn-primary text-xs w-full"
+                data-plan-name={item.plan.name}
+                data-cta={item.plan.id}
+              >
+                {item.plan.ctaLabel ?? "Solicitar"}
+              </button>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+{/* Pricing request modal */}
+<Modal id="pricingRequestModal">
+  <PricingContactForm
+    labels={siteConfig.contactForm.labels}
+    placeholders={siteConfig.contactForm.placeholders}
+  />
+</Modal>
+
+<style>
+  /* 2-column grid */
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Card */
+  .catalog-card {
+    --card-bg: #ffffff;
+    --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+    background-color: var(--card-bg);
+    overflow: hidden;
+  }
+
+  /* Grain */
+  .catalog-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--grain);
+    background-size: 160px 160px;
+    opacity: 0.14;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Image — top of card */
+  .catalog-card__media {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 220px;
+    flex-shrink: 0;
+    background-color: var(--card-bg);
+  }
+
+  .catalog-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Content — below image, full height */
+  .catalog-card__content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 1.5rem;
+    background: var(--card-bg);
+  }
+
+  /* Features — two columns */
+  .catalog-card__features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.375rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Hover */
+  .catalog-card:hover {
+    border-color: var(--color-brand, #ff9f43);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Placeholder */
+  .catalog-card__placeholder {
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 12px,
+        rgba(0, 0, 0, 0.025) 12px,
+        rgba(0, 0, 0, 0.025) 24px
+      ),
+      var(--card-bg);
+  }
+
+  /* Filter reflow */
+  .catalog-grid.is-filtered .catalog-card {
+    grid-column: var(--filter-span, span 1);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .catalog-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .catalog-grid {
+      grid-template-columns: 1fr;
+    }
+    .catalog-card {
+      min-height: 0;
+    }
+    .catalog-card__media {
+      height: 200px;
+    }
+    .catalog-card__features {
+      grid-template-columns: 1fr;
+    }
+    .catalog-card__content {
+      padding: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  import { initScrollAnimations, initFilter } from "@/scripts/observer";
+
+  function reflowBento(): void {
+    const grid = document.getElementById("catalog-grid");
+    if (!grid) return;
+
+    const all = Array.from(grid.querySelectorAll<HTMLElement>(".catalog-card"));
+    const visible = all.filter((c) => !c.classList.contains("hidden-by-filter"));
+    const n = visible.length;
+
+    if (n === all.length) {
+      grid.classList.remove("is-filtered");
+      all.forEach((c) => c.style.removeProperty("--filter-span"));
+      return;
+    }
+
+    grid.classList.add("is-filtered");
+    const span = n === 1 ? "span 2" : "span 1";
+    visible.forEach((c) => c.style.setProperty("--filter-span", span));
+  }
+
+  const initCatalog = (): void => {
+    initFilter(".filter-btn", ".catalog-card", "group");
+    reflowBento();
+    initScrollAnimations();
+
+    const modal = document.getElementById("pricingRequestModal") as HTMLDialogElement | null;
+    document.querySelectorAll<HTMLElement>(".pricing-modal-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const plan = trigger.getAttribute("data-plan-name");
+        document.dispatchEvent(new CustomEvent("open-pricing-modal", { detail: { plan } }));
+        modal?.showModal();
+      });
+    });
+  };
+
+  document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest?.(".filter-btn")) {
+      requestAnimationFrame(reflowBento);
+      const grid = document.getElementById("catalog-grid");
+      const filters = document.querySelector(".catalog-filters");
+      const header = document.getElementById("main-header");
+      const offset = (filters?.getBoundingClientRect().height ?? 0) + (header?.getBoundingClientRect().height ?? 0);
+      const top = (grid?.getBoundingClientRect().top ?? 0) + window.scrollY - offset - 16;
+      window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+    }
+  });
+
+  initCatalog();
+  document.addEventListener("astro:after-swap", initCatalog);
+</script>

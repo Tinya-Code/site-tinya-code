@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import PricingSection from "@/components/smart/PricingSection.astro";
+import ServicesCatalogSection from "@/components/smart/ServicesCatalogSection.astro";
 import CallToAction from "@/components/ui/sections/CallToAction.astro";
 import { siteConfig } from "@/data/siteConfig";
 import PageHero from "@/components/ui/sections/PageHero.astro";
@@ -14,24 +14,17 @@ const seo = {
 ---
 
 <BaseLayout {...seo}>
-  {/* 1. Header (bg-light) */}
+  <PageHero
+    title={pricing.title}
+    subtitle={pricing.subtitle}
+    align="center"
+  />
 
-     <PageHero
-  categoryLabel="Precios"
-  title={pricing.title}
-  subtitle={pricing.subtitle}
-  align="center"
->
-</PageHero>
-
-  {/* 2. Pricing Grid (bg-white) */}
-  <section class="section-base section-white">
+  <section class="section-base section-light !pt-0">
     <div class="container-main">
-      <PricingSection />
+      <ServicesCatalogSection />
     </div>
   </section>
 
-
-  {/* 4. CTA (bg-brand) */}
   <CallToAction {...siteConfig.cta} showDecorations={true} />
 </BaseLayout>
