@@ -1,0 +1,57 @@
+---
+import Button from '@atoms/Button.astro';
+import Eyebrow from '@atoms/Eyebrow.astro';
+import TestimonialCard from '@molecules/TestimonialCard.astro';
+import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+import IconSparkles from '@icons/IconSparkles.astro';
+import { buildWhatsAppUrl } from '@lib/format';
+import type { TestimonialItem } from '@data/types';
+
+interface Props {
+  testimonials: TestimonialItem[];
+  whatsappNumber: string;
+}
+
+const { testimonials, whatsappNumber } = Astro.props;
+const shareReviewUrl = buildWhatsAppUrl(
+  whatsappNumber,
+  'Hola Tinyacode, quiero compartir mi reseña sobre el proyecto.',
+);
+---
+<section id="resenas" class="bg-light/70 py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid items-end gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <Eyebrow>Experiencias reales</Eyebrow>
+        <h2 class="mt-3 text-3xl font-extrabold leading-[1.06] tracking-tight text-dark sm:text-4xl lg:text-5xl">
+          La confianza se construye proyecto a proyecto.
+        </h2>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-muted">
+          Conoce lo que cambió para negocios que confiaron en nuestro trabajo: procesos más claros y herramientas listas para crecer.
+        </p>
+      </div>
+
+      <div class="rounded-3xl border border-line bg-white p-6 shadow-sm lg:col-span-5">
+        <div class="flex items-start gap-4">
+          <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary-dark">
+            <IconSparkles class="h-5 w-5" />
+          </span>
+          <div>
+            <strong class="block text-sm font-extrabold text-dark">¿Ya trabajaste con Tinyacode?</strong>
+            <p class="mt-1 text-xs leading-relaxed text-muted">Tu experiencia ayuda a otros negocios a dar el siguiente paso.</p>
+            <Button href={shareReviewUrl} target="_blank" rel="noopener" variant="primary" size="sm" class="mt-3">
+              Compartir reseña
+              <IconArrowUpRight class="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
+      {testimonials.map((t) => (
+        <TestimonialCard testimonial={t} />
+      ))}
+    </div>
+  </div>
+</section>

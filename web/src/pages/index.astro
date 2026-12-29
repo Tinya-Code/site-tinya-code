@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroSection from '@organisms/HeroSection.astro';
+import BrandMarqueeSection from '@organisms/BrandMarqueeSection.astro';
+import CampaignBanner from '@organisms/CampaignBanner.astro';
+import SolutionsShowcase from '@organisms/SolutionsShowcase.astro';
+import TestimonialsSection from '@organisms/TestimonialsSection.astro';
+import ServicesSection from '@organisms/ServicesSection.astro';
+import NfcDemoSection from '@organisms/NfcDemoSection.astro';
+import ProcessSection from '@organisms/ProcessSection.astro';
+import TeamStackSection from '@organisms/TeamStackSection.astro';
+import FaqSection from '@organisms/FaqSection.astro';
+import ContactSection from '@organisms/ContactSection.astro';
+import { processSteps, teamMembers, techStack } from '@data/home';
+import { getPublicSiteContent } from '@lib/content-service';
+import { buildOrganizationSchema } from '@lib/seo';
+
+const { settings, services, testimonials, brands, faqs } = await getPublicSiteContent();
+const homeFaqs = faqs.filter((f) => !f.scope || f.scope === 'home');
+---
+<BaseLayout
+  title="Desarrollo web y soluciones digitales en Perú | Tinyacode"
+  description="Diseño de páginas web, tiendas online, sistemas de venta y soluciones NFC para negocios en Lima y todo el Perú. Conoce los servicios de Tinyacode."
+  canonicalPath="/"
+  schema={buildOrganizationSchema(settings)}
+>
+  <HeroSection settings={settings} />
+  <BrandMarqueeSection brands={brands} />
+  <CampaignBanner settings={settings} />
+  <SolutionsShowcase />
+  <TestimonialsSection testimonials={testimonials} whatsappNumber={settings.whatsappNumber} />
+  <ServicesSection services={services} whatsappNumber={settings.whatsappNumber} />
+  <NfcDemoSection />
+  <ProcessSection steps={processSteps} />
+  <TeamStackSection members={teamMembers} stack={techStack} />
+  <FaqSection faqs={homeFaqs} />
+  <ContactSection settings={settings} services={services} />
+</BaseLayout>

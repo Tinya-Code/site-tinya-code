@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tambor con código">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b0b8d"/></linearGradient>
+  <linearGradient id="drum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf55"/><stop offset="1" stop-color="#ff9f24"/></linearGradient>
+</defs>
+<rect x="3" y="3" width="122" height="122" rx="30" fill="url(#bg)"/>
+<path d="M28 43 Q64 20 100 43 L93 87 Q64 108 35 87 Z" fill="#29124e" stroke="#ffbd3e" stroke-width="5"/>
+<ellipse cx="64" cy="43" rx="36" ry="12" fill="#fff4d5" stroke="#ffbd3e" stroke-width="5"/>
+<path d="M35 53 L91 81 M45 46 L39 87 M83 46 L89 87 M28 65 L99 65" fill="none" stroke="#ffbd3e" stroke-width="4" stroke-linecap="round"/>
+<path d="M47 61 L38 69 L47 77 M81 61 L90 69 L81 77 M64 60 L58 78" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 19 L49 12 M64 16 L64 7 M79 19 L79 12" stroke="#ffbd3e" stroke-width="5" stroke-linecap="round"/>
+</svg>

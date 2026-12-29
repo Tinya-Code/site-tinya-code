@@ -1,0 +1,87 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import ScrollProgress from '@atoms/ScrollProgress.astro';
+import Header from '@organisms/Header.astro';
+import Footer from '@organisms/Footer.astro';
+import WhatsAppFloat from '@organisms/WhatsAppFloat.astro';
+import { SITE_URL } from '@data/site';
+import { getPublicSiteContent } from '@lib/content-service';
+import '@styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  schema?: Record<string, unknown>;
+}
+
+const { title, description, canonicalPath = Astro.url.pathname, schema } = Astro.props;
+const { settings, services } = await getPublicSiteContent();
+const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
+const ogImage = `${SITE_URL}/assets/tinyacode-og.jpg`;
+---
+<!doctype html>
+<html lang="es-PE" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2C1F4D" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="Tinyacode" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/assets/tinyacode-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/tinyacode-logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={settings.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+
+    <ClientRouter />
+  </head>
+  <body class="bg-white text-dark antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+    >
+      Saltar al contenido
+    </a>
+
+    <ScrollProgress />
+    <Header settings={settings} services={services} currentPath={Astro.url.pathname} />
+
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer settings={settings} services={services} />
+    <WhatsAppFloat settings={settings} />
+
+    <script>
+      import '../lib/motion';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "tinyacode-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tinyacode platform monorepo: Astro public website, Angular CRM/admin panel, and Google Apps Script API",
+  "scripts": {
+    "dev:web": "npm --prefix web run dev",
+    "dev:admin": "npm --prefix admin run start",
+    "build:api": "npm --prefix api run build",
+    "build:admin": "npm --prefix admin run build",
+    "build:web": "npm --prefix web run build",
+    "build:all": "npm run build:api && npm run build:admin && npm run build:web"
+  }
+}

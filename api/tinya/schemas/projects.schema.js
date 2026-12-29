@@ -1,0 +1,36 @@
+import { schema, string, number, date, json, enum as enumField } from '@tinya-code/gas-admin';
+
+export const projectsSchema = schema('projects', {
+  fields: {
+    id: string().primary().auto(),
+    name: string().required(),
+    clientId: string().required(),
+    serviceSlug: string(),
+    status: enumField().default('discovery'),
+    priority: enumField().default('medium'),
+    amount: number().default(0).min(0),
+    paidAmount: number().default(0).min(0),
+    startDate: date(),
+    dueDate: date(),
+    repoUrl: string(),
+    stagingUrl: string(),
+    prodUrl: string(),
+    canvasUrl: string(),
+    specMarkdown: string(),
+    gallery: json(),
+    quickLinks: json(),
+    checklist: json(),
+    milestones: json(),
+    publicEnv: json(),
+    encryptedEnv: string(),
+    stack: json(),
+    notes: string(),
+  },
+  options: { timestamps: true, softDelete: true, cache: true },
+  access: {
+    read: ['staff', 'admin', 'superadmin', 'root'],
+    create: ['staff', 'admin', 'superadmin', 'root'],
+    update: ['staff', 'admin', 'superadmin', 'root'],
+    delete: ['staff', 'admin', 'superadmin', 'root'],
+  },
+});

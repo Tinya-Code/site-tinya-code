@@ -1,0 +1,2758 @@
+{
+  "engineVersion": "3.3.0",
+  "resources": {
+    "activity_logs": {
+      "nombre": "activity_logs",
+      "schema": {
+        "name": "activity_logs",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "date": {
+            "type": "date",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "category": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "note",
+            "secret": false
+          },
+          "clientId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "projectId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "actor": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "summary": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "date",
+          "title",
+          "category",
+          "clientId",
+          "projectId",
+          "actor",
+          "summary",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "brands": {
+      "nombre": "brands",
+      "schema": {
+        "name": "brands",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "logoUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "websiteUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "active": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": true,
+            "secret": false
+          },
+          "position": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 1,
+            "min": 0,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "public",
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "name",
+          "logoUrl",
+          "websiteUrl",
+          "active",
+          "position",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "clients": {
+      "nombre": "clients",
+      "schema": {
+        "name": "clients",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "company": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "email": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "phone": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "whatsapp": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "ruc": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "stage": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "lead",
+            "secret": false
+          },
+          "source": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "web",
+            "secret": false
+          },
+          "interestedService": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "estimatedBudget": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 0,
+            "min": 0,
+            "secret": false
+          },
+          "nextFollowUp": {
+            "type": "date",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "ownerName": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "tags": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "notes": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "portalLinks": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "attachments": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "comments": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "publicEnv": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "encryptedEnv": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "public",
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "name",
+          "company",
+          "email",
+          "phone",
+          "whatsapp",
+          "ruc",
+          "stage",
+          "source",
+          "interestedService",
+          "estimatedBudget",
+          "nextFollowUp",
+          "ownerName",
+          "tags",
+          "notes",
+          "portalLinks",
+          "attachments",
+          "comments",
+          "publicEnv",
+          "encryptedEnv",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "dev_resources": {
+      "nombre": "dev_resources",
+      "schema": {
+        "name": "dev_resources",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "resourceType": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "repo",
+            "secret": false
+          },
+          "projectId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "clientId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "url": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "attachmentUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "renewalDate": {
+            "type": "date",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "provider": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "environment": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "prod",
+            "secret": false
+          },
+          "snippet": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "encryptedEnv": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "notes": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "tags": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "title",
+          "resourceType",
+          "projectId",
+          "clientId",
+          "url",
+          "attachmentUrl",
+          "renewalDate",
+          "provider",
+          "environment",
+          "snippet",
+          "encryptedEnv",
+          "notes",
+          "tags",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "events": {
+      "nombre": "events",
+      "schema": {
+        "name": "events",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "eventType": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "meeting",
+            "secret": false
+          },
+          "status": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "scheduled",
+            "secret": false
+          },
+          "startDate": {
+            "type": "date",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "endDate": {
+            "type": "date",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "startTime": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "clientId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "projectId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "meetingUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "notes": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "title",
+          "eventType",
+          "status",
+          "startDate",
+          "endDate",
+          "startTime",
+          "clientId",
+          "projectId",
+          "meetingUrl",
+          "notes",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "faqs": {
+      "nombre": "faqs",
+      "schema": {
+        "name": "faqs",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "question": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "answer": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "scope": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "home",
+            "secret": false
+          },
+          "active": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": true,
+            "secret": false
+          },
+          "position": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 1,
+            "min": 0,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "public",
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "question",
+          "answer",
+          "scope",
+          "active",
+          "position",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "ideas": {
+      "nombre": "ideas",
+      "schema": {
+        "name": "ideas",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "status": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "inbox",
+            "secret": false
+          },
+          "category": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "product",
+            "secret": false
+          },
+          "priority": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "medium",
+            "secret": false
+          },
+          "canvasUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "summary": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "content": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "moodboard": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "references": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "clientId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "projectId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "tags": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "position": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 1,
+            "min": 0,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "title",
+          "status",
+          "category",
+          "priority",
+          "canvasUrl",
+          "summary",
+          "content",
+          "moodboard",
+          "references",
+          "clientId",
+          "projectId",
+          "tags",
+          "position",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "knowledge": {
+      "nombre": "knowledge",
+      "schema": {
+        "name": "knowledge",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "kind": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "resource",
+            "secret": false
+          },
+          "reviewStatus": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "to_review",
+            "secret": false
+          },
+          "url": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "summary": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "snippet": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "attachmentUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "tags": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "favorite": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": false,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "title",
+          "kind",
+          "reviewStatus",
+          "url",
+          "summary",
+          "snippet",
+          "attachmentUrl",
+          "tags",
+          "favorite",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "projects": {
+      "nombre": "projects",
+      "schema": {
+        "name": "projects",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "clientId": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "serviceSlug": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "status": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "discovery",
+            "secret": false
+          },
+          "priority": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "medium",
+            "secret": false
+          },
+          "amount": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 0,
+            "min": 0,
+            "secret": false
+          },
+          "paidAmount": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 0,
+            "min": 0,
+            "secret": false
+          },
+          "startDate": {
+            "type": "date",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "dueDate": {
+            "type": "date",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "repoUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "stagingUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "prodUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "canvasUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "specMarkdown": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "gallery": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "quickLinks": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "checklist": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "milestones": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "publicEnv": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "encryptedEnv": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "stack": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "notes": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "name",
+          "clientId",
+          "serviceSlug",
+          "status",
+          "priority",
+          "amount",
+          "paidAmount",
+          "startDate",
+          "dueDate",
+          "repoUrl",
+          "stagingUrl",
+          "prodUrl",
+          "canvasUrl",
+          "specMarkdown",
+          "gallery",
+          "quickLinks",
+          "checklist",
+          "milestones",
+          "publicEnv",
+          "encryptedEnv",
+          "stack",
+          "notes",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "services": {
+      "nombre": "services",
+      "schema": {
+        "name": "services",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": true,
+            "primary": true,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "slug": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": true,
+            "secret": false
+          },
+          "category": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "web",
+            "secret": false
+          },
+          "categoryLabel": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "shortName": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "badge": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "coverImage": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "summary": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "price": {
+            "type": "number",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "min": 0,
+            "secret": false
+          },
+          "oldPrice": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "min": 0,
+            "secret": false
+          },
+          "currency": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "PEN",
+            "secret": false
+          },
+          "priceNote": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "supportDays": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 30,
+            "min": 0,
+            "secret": false
+          },
+          "featured": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": false,
+            "secret": false
+          },
+          "active": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": true,
+            "secret": false
+          },
+          "position": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 1,
+            "min": 0,
+            "secret": false
+          },
+          "features": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "benefits": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "processSteps": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "faqs": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "relatedSlugs": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "public",
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "slug",
+          "category",
+          "categoryLabel",
+          "shortName",
+          "title",
+          "badge",
+          "coverImage",
+          "summary",
+          "description",
+          "price",
+          "oldPrice",
+          "currency",
+          "priceNote",
+          "supportDays",
+          "featured",
+          "active",
+          "position",
+          "features",
+          "benefits",
+          "processSteps",
+          "faqs",
+          "relatedSlugs",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "site_settings": {
+      "nombre": "site_settings",
+      "schema": {
+        "name": "site_settings",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": true,
+            "primary": true,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "brandName": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "TinyaCode",
+            "secret": false
+          },
+          "tagline": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "Tecnología con identidad peruana",
+            "secret": false
+          },
+          "topbarMessage": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "heroEyebrow": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "heroTitle": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "heroHighlight": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "heroDescription": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "whatsappNumber": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "whatsappDefaultMessage": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "contactEmail": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "locationText": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "campaignTitle": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "campaignDescription": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "activeBanner": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": true,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": false,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "public",
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "brandName",
+          "tagline",
+          "topbarMessage",
+          "heroEyebrow",
+          "heroTitle",
+          "heroHighlight",
+          "heroDescription",
+          "whatsappNumber",
+          "whatsappDefaultMessage",
+          "contactEmail",
+          "locationText",
+          "campaignTitle",
+          "campaignDescription",
+          "activeBanner",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "tasks": {
+      "nombre": "tasks",
+      "schema": {
+        "name": "tasks",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "title": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "projectId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "clientId": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "status": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "todo",
+            "secret": false
+          },
+          "priority": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "medium",
+            "secret": false
+          },
+          "taskType": {
+            "type": "enum",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "feature",
+            "secret": false
+          },
+          "assignee": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "dueDate": {
+            "type": "date",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "estimatedHours": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 0,
+            "min": 0,
+            "secret": false
+          },
+          "screenshotUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "referenceUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "subtasks": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "tags": {
+            "type": "json",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "position": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 1,
+            "min": 0,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "title",
+          "description",
+          "projectId",
+          "clientId",
+          "status",
+          "priority",
+          "taskType",
+          "assignee",
+          "dueDate",
+          "estimatedHours",
+          "screenshotUrl",
+          "referenceUrl",
+          "subtasks",
+          "tags",
+          "position",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "testimonials": {
+      "nombre": "testimonials",
+      "schema": {
+        "name": "testimonials",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "clientName": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "clientRole": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "company": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "projectTag": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "headline": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "quote": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "avatarInitials": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "avatarTone": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "primary",
+            "secret": false
+          },
+          "featured": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": true,
+            "secret": false
+          },
+          "active": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": true,
+            "secret": false
+          },
+          "position": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 1,
+            "min": 0,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "public",
+            "staff",
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "clientName",
+          "clientRole",
+          "company",
+          "projectTag",
+          "headline",
+          "quote",
+          "avatarInitials",
+          "avatarTone",
+          "featured",
+          "active",
+          "position",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    },
+    "users": {
+      "nombre": "users",
+      "schema": {
+        "name": "users",
+        "fields": {
+          "id": {
+            "type": "string",
+            "required": false,
+            "primary": true,
+            "auto": true,
+            "unique": false,
+            "secret": false
+          },
+          "name": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "email": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": true,
+            "secret": false
+          },
+          "role": {
+            "type": "string",
+            "required": true,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": "staff",
+            "secret": false
+          },
+          "active": {
+            "type": "boolean",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": true,
+            "secret": false
+          },
+          "tokenVersion": {
+            "type": "number",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "default": 1,
+            "min": 1,
+            "secret": false
+          },
+          "lastLoginAt": {
+            "type": "date",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          }
+        },
+        "options": {
+          "timestamps": true,
+          "softDelete": true,
+          "cache": true
+        },
+        "access": {
+          "read": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "create": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "update": [
+            "admin",
+            "superadmin",
+            "root"
+          ],
+          "delete": [
+            "admin",
+            "superadmin",
+            "root"
+          ]
+        },
+        "columns": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "active",
+          "tokenVersion",
+          "lastLoginAt",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "actions": {
+        "list": {
+          "nombre": "list",
+          "ruta": ""
+        },
+        "get": {
+          "nombre": "get",
+          "ruta": ""
+        },
+        "create": {
+          "nombre": "create",
+          "ruta": ""
+        },
+        "update": {
+          "nombre": "update",
+          "ruta": ""
+        },
+        "delete": {
+          "nombre": "delete",
+          "ruta": ""
+        },
+        "bulk": {
+          "nombre": "bulk",
+          "ruta": ""
+        }
+      }
+    }
+  },
+  "jobs": {},
+  "name": "tinyacode-platform",
+  "version": "1.0.0",
+  "app": {
+    "spreadsheetName": "Tinyacode Platform DB",
+    "timezone": "America/Lima"
+  },
+  "props": [
+    {
+      "name": "VERCEL_DEPLOY_HOOK_URL",
+      "note": "Vercel Deploy Hook URL to rebuild web/ on CMS edits",
+      "source": "manual"
+    },
+    {
+      "name": "FIREBASE_WEB_API_KEY",
+      "note": "Firebase Web API Key for ID token verification",
+      "source": "manual"
+    },
+    {
+      "name": "FIREBASE_PROJECT_ID",
+      "note": "Firebase Project ID for ID token verification",
+      "source": "manual"
+    }
+  ],
+  "deploy": {
+    "cooldownSec": 60,
+    "resources": [
+      "site_settings",
+      "services",
+      "testimonials",
+      "brands",
+      "faqs"
+    ],
+    "vercel": true
+  },
+  "uploads": {
+    "cloudinary": {
+      "allowedFormats": "jpg,jpeg,png,webp,svg,pdf",
+      "enabled": true,
+      "rateLimitPerMin": 30
+    }
+  },
+  "auth": {
+    "roles": [
+      "public",
+      "staff",
+      "admin",
+      "superadmin",
+      "root"
+    ],
+    "usersResource": "users",
+    "firebase": {
+      "apiKey": "",
+      "projectId": "",
+      "requireEmailVerified": false
+    },
+    "session": {
+      "secretProp": "AUTH_SECRET",
+      "ttlHours": 8,
+      "maxDays": 7,
+      "renewRatio": 0.25
+    }
+  }
+}

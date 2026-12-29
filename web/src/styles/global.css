@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "./animations.css";
+
+:root {
+  --color-primary: #8a51df;
+  --color-secondary: #fcad2f;
+  --color-accent: #f13d49;
+  --color-light: #f9eceb;
+  --color-dark: #2c1f4d;
+
+  --color-primary-dark: #6934ba;
+  --color-primary-soft: #efe6fc;
+  --color-dark-deep: #1e1436;
+  --color-ink-soft: #4e426d;
+  --color-muted: #665b7f;
+  --color-border: #e7dae5;
+}
+
+@theme {
+  --color-primary: #8a51df;
+  --color-primary-dark: #6934ba;
+  --color-primary-soft: #efe6fc;
+  --color-secondary: #fcad2f;
+  --color-accent: #f13d49;
+  --color-light: #f9eceb;
+  --color-dark: #2c1f4d;
+  --color-dark-deep: #1e1436;
+  --color-ink-soft: #4e426d;
+  --color-muted: #665b7f;
+  --color-line: #e7dae5;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: #ffffff;
+    color: var(--color-dark);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

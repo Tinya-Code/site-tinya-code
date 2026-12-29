@@ -1,0 +1,15 @@
+---
+interface Props {
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { tone = 'light', class: className = '' } = Astro.props;
+---
+<span
+  class={`inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.16em] ${
+    tone === 'dark' ? 'text-secondary' : 'text-primary'
+  } ${className}`}
+>
+  <span class={`h-0.5 w-6 rounded-full ${tone === 'dark' ? 'bg-secondary' : 'bg-secondary'}`} aria-hidden="true"></span>
+  <slot />
+</span>

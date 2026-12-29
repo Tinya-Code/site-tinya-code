@@ -1,0 +1,306 @@
+/* Advanced CSS animations for Tinyacode (scroll-driven, conic beam, ripples, spotlight). */
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Scroll-driven reading progress bar */
+@keyframes tinya-progress-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: tinya-progress-scale linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Scroll-driven reveals (progressive enhancement with IntersectionObserver fallback) */
+@keyframes tinya-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tinya-reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tinya-reveal-clip {
+  from {
+    opacity: 0.2;
+    clip-path: inset(0 0 18% 0 round 1.5rem);
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 1.5rem);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tinya-parallax-slow {
+  from {
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    transform: translate3d(0, 34px, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal-up {
+    animation: tinya-reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+
+  .reveal-scale {
+    animation: tinya-reveal-scale linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+
+  .reveal-clip {
+    animation: tinya-reveal-clip linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  .parallax-slow {
+    animation: tinya-parallax-slow linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+/* Fallback class toggled by motion.ts when animation-timeline: view() is unsupported */
+.reveal-fallback {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-fallback.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Seamless infinite marquee */
+@keyframes tinya-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tinya-marquee 30s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+/* Ambient aurora orbs & subtle mascot float */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 14s ease-in-out infinite;
+}
+
+.animate-aurora-delayed {
+  animation: aurora-drift 18s ease-in-out infinite reverse;
+}
+
+.animate-mascot-float {
+  animation: mascot-float 5.5s ease-in-out infinite;
+}
+
+/* NFC concentric signal ripples & tap impulse */
+@keyframes nfc-ripple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes nfc-pop {
+  0% {
+    transform: scale(1) rotate(-6deg);
+  }
+  40% {
+    transform: scale(0.92) rotate(0deg) translate3d(18px, -12px, 0);
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.nfc-ripple-ring {
+  animation: nfc-ripple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nfc-ripple-ring-2 {
+  animation: nfc-ripple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s infinite;
+}
+
+.nfc-ripple-ring-3 {
+  animation: nfc-ripple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 1.8s infinite;
+}
+
+.nfc-keychain.is-tapped {
+  animation: nfc-pop 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Rotating conic border beam for featured card & spotlight banner */
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(138, 81, 223, 0.18) 0deg,
+    #8a51df 70deg,
+    #fcad2f 140deg,
+    #f13d49 200deg,
+    rgba(138, 81, 223, 0.18) 280deg
+  );
+  animation: beam-spin 6s linear infinite;
+}
+
+/* Fine-pointer radial spotlight glow */
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(138, 81, 223, 0.13),
+      transparent 65%
+    );
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Header scrolled elevation */
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 32px -18px rgba(44, 31, 77, 0.22);
+}
+
+/* Subtle dot grid backdrop for dark sections */
+.bg-tinya-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Strictly honor reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-up,
+  .reveal-scale,
+  .reveal-clip,
+  .parallax-slow,
+  .animate-aurora,
+  .animate-aurora-delayed,
+  .animate-mascot-float,
+  .nfc-ripple-ring,
+  .nfc-ripple-ring-2,
+  .nfc-ripple-ring-3,
+  .nfc-keychain.is-tapped,
+  .border-beam,
+  .marquee-track,
+  .scroll-progress-bar {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+
+  .reveal-fallback {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,82 @@
+import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
+
+export const activityLogsSchema: ResourceSchema = {
+  id: 'activity_logs',
+  label: 'Registro',
+  labelPlural: 'Actividad',
+  description: 'Bitácora cronológica de llamadas, acuerdos, despliegues y soporte.',
+  kind: 'collection',
+  navGroup: 'CRM & Operaciones',
+  navOrder: 50,
+  printable: true,
+  pageSize: 30,
+  uiViews: {
+    overview: {
+      type: 'tabs',
+      config: {
+        initial: 'timeline',
+        children: [
+          {
+            id: 'timeline',
+            label: 'Línea de tiempo',
+            type: 'timeline',
+            config: {
+              dateField: 'date',
+              titleField: 'title',
+              bodyField: 'summary',
+              badgeField: 'category',
+              actorField: 'actor',
+              subtitleField: 'clientId',
+              sortDir: 'desc',
+              searchable: true,
+              filterByBadge: true,
+              interactive: true,
+            },
+          },
+          { id: 'list', label: 'Lista', type: 'list' },
+        ],
+      },
+    },
+    create: { type: 'form', path: 'new' },
+    edit: { type: 'form', path: ':key/edit' },
+  },
+  endpoint: {
+    list: '/admin/activity_logs',
+    get: '/admin/activity_logs/{key}',
+    create: '/admin/activity_logs',
+    update: '/admin/activity_logs/{key}',
+    remove: '/admin/activity_logs/{key}',
+  },
+  keyField: 'id',
+  titleField: 'title',
+  search: ['title', 'summary', 'actor'],
+  listColumns: [
+    { key: 'date', label: 'Fecha', format: 'date', sortable: true },
+    { key: 'title', label: 'Título', sortable: true },
+    { key: 'category', label: 'Categoría', format: 'badge', sortable: true },
+    { key: 'actor', label: 'Responsable', sortable: true },
+  ],
+  fields: [
+    { key: 'id', type: 'readonly-text', label: 'ID', hiddenOn: 'create', readonlyOn: 'always', width: 4 },
+    { key: 'date', type: 'date', label: 'Fecha', required: true, width: 4 },
+    {
+      key: 'category',
+      type: 'dropdown',
+      label: 'Categoría',
+      default: 'note',
+      width: 4,
+      options: [
+        { value: 'note', label: 'Nota' },
+        { value: 'call', label: 'Llamada' },
+        { value: 'deploy', label: 'Deploy' },
+        { value: 'payment', label: 'Pago' },
+        { value: 'support', label: 'Soporte' },
+      ],
+    },
+    { key: 'title', type: 'text', label: 'Título', required: true, width: 8 },
+    { key: 'actor', type: 'combobox', label: 'Responsable', allowCreate: true, options: [{ value: 'Pedro Alejandro', label: 'Pedro Alejandro' }, { value: 'Dennis Miranda', label: 'Dennis Miranda' }], width: 4 },
+    { key: 'clientId', type: 'relation', label: 'Cliente', source: { resource: 'clients', valueField: 'id', labelField: 'name' }, width: 6 },
+    { key: 'projectId', type: 'relation', label: 'Proyecto', source: { resource: 'projects', valueField: 'id', labelField: 'name' }, width: 6 },
+    { key: 'summary', type: 'textarea', label: 'Resumen', width: 12 },
+  ],
+};

@@ -1,0 +1,16 @@
+---
+import type { ProcessStepItem } from '@data/types';
+
+interface Props {
+  step: ProcessStepItem;
+}
+
+const { step } = Astro.props;
+---
+<article class="spotlight-card reveal-up group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+  <span class="inline-flex w-fit items-center rounded-xl bg-light px-3 py-1 font-mono text-sm font-extrabold text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+    {step.number}
+  </span>
+  <h3 class="mt-6 text-lg font-extrabold text-dark">{step.title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+</article>

@@ -1,0 +1,22 @@
+---
+import IconWhatsApp from '@icons/IconWhatsApp.astro';
+import { buildWhatsAppUrl } from '@lib/format';
+import type { SiteSettings } from '@data/types';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefaultMessage);
+---
+<a
+  href={waUrl}
+  target="_blank"
+  rel="noopener"
+  aria-label="Escribir a Tinyacode por WhatsApp"
+  class="fixed right-[max(1rem,env(safe-area-inset-right,0px))] bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-40 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-primary px-5 text-sm font-extrabold text-white shadow-xl shadow-primary/35 transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-primary-dark active:scale-95"
+>
+  <IconWhatsApp class="h-5 w-5" />
+  <span class="hidden sm:inline">Hablemos</span>
+</a>

@@ -1,0 +1,41 @@
+import { defineSeed } from '@tinya-code/gas-admin';
+
+export const projectsSeed = defineSeed('projects', {
+  keyField: 'id',
+  rows: [
+    {
+      id: 'prj-tinyacode-web',
+      name: 'Tinyacode Web v2 + CRM',
+      clientId: 'cli-accessible-travel',
+      serviceSlug: 'diseno-web',
+      status: 'development',
+      priority: 'high',
+      amount: 1800,
+      paidAmount: 900,
+      startDate: '2026-12-15',
+      dueDate: '2027-01-20',
+      repoUrl: 'https://github.com/tinya-code/tinyacode-page',
+      stagingUrl: 'https://staging.tinyacode.com',
+      prodUrl: 'https://www.tinyacode.com',
+      stack: ['Astro', 'Tailwind CSS', 'Angular', 'Apps Script'],
+      notes: 'Monorepo con Astro SSG, panel Angular y backend GAS.',
+    },
+    {
+      id: 'prj-amira-portal',
+      name: 'Portal de Planos Amira',
+      clientId: 'cli-amira',
+      serviceSlug: 'tiendas-online',
+      status: 'design',
+      priority: 'medium',
+      amount: 2100,
+      paidAmount: 600,
+      startDate: '2026-12-20',
+      dueDate: '2027-02-05',
+      repoUrl: 'https://github.com/tinya-code/amira-portal',
+      stagingUrl: '',
+      prodUrl: '',
+      stack: ['Astro', 'Tailwind CSS', 'TypeScript'],
+      notes: 'Pendiente aprobación de wireframes de ficha de proyecto.',
+    },
+  ],
+});

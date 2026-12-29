@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@atoms/Button.astro';
+import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+---
+<BaseLayout
+  title="Página no encontrada | Tinyacode"
+  description="No encontramos la ruta que buscas. Explora nuestros servicios digitales."
+  canonicalPath="/404/"
+>
+  <section class="bg-light py-28 text-center">
+    <div class="mx-auto max-w-xl px-5">
+      <span class="font-mono text-6xl font-black text-primary sm:text-8xl">404</span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
+        Esta página no existe o se movió.
+      </h1>
+      <p class="mt-3 text-base text-muted">
+        Vuelve al inicio o explora nuestro catálogo completo de soluciones digitales.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button href="/" variant="primary">Ir al inicio</Button>
+        <Button href="/servicios/" variant="outline">
+          Ver servicios
+          <IconArrowUpRight class="h-4 w-4" />
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

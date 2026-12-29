@@ -1,0 +1,27 @@
+---
+import ProcessStep from '@molecules/ProcessStep.astro';
+import SectionHeader from '@molecules/SectionHeader.astro';
+import type { ProcessStepItem } from '@data/types';
+
+interface Props {
+  steps: ProcessStepItem[];
+}
+
+const { steps } = Astro.props;
+---
+<section id="proceso" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <SectionHeader
+      eyebrow="Cómo trabajamos"
+      title="De la primera conversación a la entrega."
+      lead="Un proceso claro y transparente. Siempre sabes qué etapa sigue y qué recibirás."
+      align="left"
+    />
+
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {steps.map((step) => (
+        <ProcessStep step={step} />
+      ))}
+    </div>
+  </div>
+</section>

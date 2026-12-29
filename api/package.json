@@ -1,0 +1,17 @@
+{
+  "name": "tinyacode-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "gas-admin build .",
+    "push": "gas-admin push .",
+    "deploy": "gas-admin deploy .",
+    "setup": "gas-admin setup .",
+    "smoke": "gas-admin smoke .",
+    "codegen": "gas-admin codegen ."
+  },
+  "dependencies": {
+    "@tinya-code/gas-admin": "^3.3.0"
+  }
+}

@@ -1,0 +1,18 @@
+---
+interface Props {
+  tone?: 'primary' | 'secondary' | 'accent' | 'dark' | 'soft';
+  class?: string;
+}
+const { tone = 'soft', class: className = '' } = Astro.props;
+
+const styles = {
+  primary: 'bg-primary text-white',
+  secondary: 'bg-secondary text-dark',
+  accent: 'bg-accent text-white',
+  dark: 'bg-dark text-white',
+  soft: 'bg-primary-soft text-primary-dark',
+};
+---
+<span class={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider ${styles[tone]} ${className}`}>
+  <slot />
+</span>

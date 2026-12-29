@@ -1,0 +1,128 @@
+---
+import BrandLogo from '@atoms/BrandLogo.astro';
+import Button from '@atoms/Button.astro';
+import IconArrowUp from '@icons/IconArrowUp.astro';
+import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+import IconMail from '@icons/IconMail.astro';
+import IconMapPin from '@icons/IconMapPin.astro';
+import IconWhatsApp from '@icons/IconWhatsApp.astro';
+import { buildWhatsAppUrl } from '@lib/format';
+import type { ServiceItem, SiteSettings } from '@data/types';
+
+interface Props {
+  settings: SiteSettings;
+  services: ServiceItem[];
+}
+
+const { settings, services } = Astro.props;
+const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefaultMessage);
+const year = new Date().getFullYear();
+---
+<footer class="relative overflow-hidden bg-dark-deep text-white">
+  <!-- Reinforced brand hairline gradient -->
+  <div class="h-1 w-full bg-gradient-to-r from-primary via-secondary to-accent" aria-hidden="true"></div>
+
+  <!-- Subtle background watermark -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-12 -bottom-16 select-none font-mono text-[14rem] font-black leading-none tracking-tighter text-white/[0.03]"
+  >
+    &lt;/&gt;
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8">
+    <!-- Pre-footer mini CTA bar -->
+    <div class="mb-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm md:flex-row md:items-center md:p-9">
+      <div class="max-w-xl">
+        <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-secondary">¿Listo para dar el paso?</p>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Convierte tu idea en una herramienta digital clara y rentable.
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <Button href="/#contacto" variant="secondary">
+          Cotizar proyecto
+          <IconArrowUpRight class="h-4 w-4" />
+        </Button>
+        <Button href={waUrl} target="_blank" rel="noopener" variant="outline-light">
+          <IconWhatsApp class="h-4 w-4" />
+          WhatsApp
+        </Button>
+      </div>
+    </div>
+
+    <!-- Main 4-column grid -->
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <BrandLogo tone="dark" href="/" />
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/75">
+          {settings.tagline}. Ideas que toman forma a través del código para que negocios en todo el Perú se presenten mejor y crezcan.
+        </p>
+        <span class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/90">
+          <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          Disponibles para nuevos proyectos
+        </span>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-[0.16em] text-secondary">Servicios</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {services.map((s) => (
+            <li>
+              <a href={`/servicios/${s.slug}/`} class="text-white/75 transition-colors hover:text-secondary">
+                {s.shortName}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-[0.16em] text-secondary">Explora</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="/servicios/" class="text-white/75 transition-colors hover:text-secondary">Catálogo completo</a></li>
+          <li><a href="/#soluciones" class="text-white/75 transition-colors hover:text-secondary">Soluciones</a></li>
+          <li><a href="/#nfc" class="text-white/75 transition-colors hover:text-secondary">Demo NFC</a></li>
+          <li><a href="/#resenas" class="text-white/75 transition-colors hover:text-secondary">Reseñas</a></li>
+          <li><a href="/#proceso" class="text-white/75 transition-colors hover:text-secondary">Proceso</a></li>
+          <li><a href="/#equipo" class="text-white/75 transition-colors hover:text-secondary">Equipo</a></li>
+          <li><a href="/#preguntas" class="text-white/75 transition-colors hover:text-secondary">Preguntas</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-[0.16em] text-secondary">Contacto directo</h3>
+        <ul class="mt-4 space-y-3.5 text-sm text-white/80">
+          <li class="flex items-start gap-2.5">
+            <IconWhatsApp class="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
+            <a href={waUrl} target="_blank" rel="noopener" class="hover:text-secondary">
+              +{settings.whatsappNumber.replace(/\D/g, '')}
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <IconMail class="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
+            <a href={`mailto:${settings.contactEmail}`} class="break-all hover:text-secondary">
+              {settings.contactEmail}
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <IconMapPin class="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
+            <span>{settings.locationText}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
+      <span>© {year} Tinyacode. Todos los derechos reservados.</span>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 font-bold text-white/80 transition-colors hover:text-secondary"
+      >
+        Volver arriba
+        <IconArrowUp class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  </div>
+</footer>

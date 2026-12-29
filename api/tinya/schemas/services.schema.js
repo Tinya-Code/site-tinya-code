@@ -1,0 +1,36 @@
+import { schema, string, number, boolean, json, enum as enumField } from '@tinya-code/gas-admin';
+
+export const servicesSchema = schema('services', {
+  fields: {
+    id: string().primary().required(),
+    slug: string().required().unique(),
+    category: enumField().default('web'),
+    categoryLabel: string(),
+    shortName: string(),
+    title: string().required(),
+    badge: string(),
+    coverImage: string(),
+    summary: string(),
+    description: string(),
+    price: number().required().min(0),
+    oldPrice: number().min(0),
+    currency: string().default('PEN'),
+    priceNote: string(),
+    supportDays: number().default(30).min(0),
+    featured: boolean().default(false),
+    active: boolean().default(true),
+    position: number().default(1).min(0),
+    features: json(),
+    benefits: json(),
+    processSteps: json(),
+    faqs: json(),
+    relatedSlugs: json(),
+  },
+  options: { timestamps: true, softDelete: true, cache: true },
+  access: {
+    read: ['public', 'staff', 'admin', 'superadmin', 'root'],
+    create: ['admin', 'superadmin', 'root'],
+    update: ['admin', 'superadmin', 'root'],
+    delete: ['admin', 'superadmin', 'root'],
+  },
+});

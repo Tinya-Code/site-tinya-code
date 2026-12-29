@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+@import '../node_modules/@tinya-code/gas-admin-ui/styles/index.css';
+@import './styles/theme.css';
+@import './styles/base.css';

@@ -1,0 +1,53 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'outline-light' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit';
+  target?: string;
+  rel?: string;
+  class?: string;
+  id?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  target,
+  rel,
+  class: className = '',
+  id,
+  ariaLabel,
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-full font-bold transition-[transform,background-color,border-color,color,box-shadow] duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap';
+
+const sizes = {
+  sm: 'min-h-[40px] px-4 text-sm',
+  md: 'min-h-[48px] px-6 text-sm',
+  lg: 'min-h-[54px] px-7 text-base',
+};
+
+const variants = {
+  primary: 'bg-primary text-white shadow-lg shadow-primary/25 hover:bg-primary-dark hover:-translate-y-0.5',
+  secondary: 'bg-secondary text-dark shadow-lg shadow-secondary/25 hover:bg-[#ffbe52] hover:-translate-y-0.5',
+  outline: 'border border-dark/20 bg-white text-dark hover:border-primary hover:text-primary',
+  'outline-light': 'border border-white/30 bg-white/5 text-white backdrop-blur-sm hover:bg-white/15 hover:border-white/60',
+  ghost: 'text-dark hover:bg-light hover:text-primary',
+};
+
+const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+---
+{href ? (
+  <a id={id} href={href} target={target} rel={rel} aria-label={ariaLabel} class={classes}>
+    <slot />
+  </a>
+) : (
+  <button id={id} type={type} aria-label={ariaLabel} class={classes}>
+    <slot />
+  </button>
+)}

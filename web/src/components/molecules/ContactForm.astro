@@ -1,0 +1,64 @@
+---
+import Button from '@atoms/Button.astro';
+import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+import type { ServiceItem } from '@data/types';
+
+interface Props {
+  services: ServiceItem[];
+  whatsappNumber: string;
+}
+
+const { services, whatsappNumber } = Astro.props;
+const gasApiUrl = import.meta.env.PUBLIC_GAS_API_URL || '';
+---
+<form
+  id="contactForm"
+  data-whatsapp={whatsappNumber}
+  data-gas-api={gasApiUrl}
+  aria-label="Formulario para solicitar una cotización"
+  class="rounded-3xl bg-white p-6 text-dark shadow-2xl shadow-black/25 sm:p-8"
+>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="flex flex-col gap-1.5">
+      <label for="contact-name" class="text-xs font-extrabold uppercase tracking-wider text-dark">Tu nombre</label>
+      <input
+        id="contact-name"
+        name="name"
+        autocomplete="name"
+        required
+        placeholder="¿Cómo te llamas?"
+        class="min-h-[48px] rounded-xl border border-line bg-light/40 px-4 text-dark placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+      />
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label for="contact-service" class="text-xs font-extrabold uppercase tracking-wider text-dark">¿Qué necesitas?</label>
+      <select
+        id="contact-service"
+        name="service"
+        required
+        class="min-h-[48px] rounded-xl border border-line bg-light/40 px-4 text-dark focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+      >
+        {services.map((s) => (
+          <option value={s.shortName} data-slug={s.slug}>{s.shortName}</option>
+        ))}
+        <option value="Otro / necesito orientación" data-slug="otro">Otro / necesito orientación</option>
+      </select>
+    </div>
+    <div class="flex flex-col gap-1.5 sm:col-span-2">
+      <label for="contact-message" class="text-xs font-extrabold uppercase tracking-wider text-dark">Cuéntanos tu idea</label>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="4"
+        required
+        placeholder="¿Qué te gustaría crear o mejorar en tu negocio?"
+        class="rounded-xl border border-line bg-light/40 p-4 text-dark placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+      ></textarea>
+    </div>
+  </div>
+  <Button type="submit" variant="primary" size="lg" class="mt-5 w-full">
+    Enviar por WhatsApp
+    <IconArrowUpRight class="h-4 w-4" />
+  </Button>
+  <p class="mt-3 text-center text-xs text-muted">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+</form>

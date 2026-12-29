@@ -1,0 +1,185 @@
+---
+import BrandLogo from '@atoms/BrandLogo.astro';
+import Button from '@atoms/Button.astro';
+import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+import IconChevronDown from '@icons/IconChevronDown.astro';
+import IconClose from '@icons/IconClose.astro';
+import IconMenu from '@icons/IconMenu.astro';
+import IconWhatsApp from '@icons/IconWhatsApp.astro';
+import { primaryNav } from '@data/site';
+import { buildWhatsAppUrl, formatPen } from '@lib/format';
+import type { ServiceItem, SiteSettings } from '@data/types';
+
+interface Props {
+  settings: SiteSettings;
+  services: ServiceItem[];
+  currentPath?: string;
+}
+
+const { settings, services, currentPath = '/' } = Astro.props;
+const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefaultMessage);
+---
+<!-- Topbar -->
+<div class="bg-dark-deep text-white/90">
+  <div class="mx-auto flex min-h-[38px] max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 text-center text-xs font-medium">
+    <span class="inline-flex h-2 w-2 shrink-0 rounded-full bg-secondary shadow-[0_0_0_4px_rgba(252,173,47,0.2)]" aria-hidden="true"></span>
+    <span>{settings.topbarMessage}</span>
+    <a href="/#contacto" class="inline-flex items-center gap-1 font-bold text-secondary underline decoration-secondary/40 underline-offset-4 transition-colors hover:text-white">
+      Conversemos
+      <IconArrowUpRight class="h-3.5 w-3.5" />
+    </a>
+  </div>
+</div>
+
+<!-- Sticky Glassmorphic Header -->
+<header class="site-header sticky top-0 z-50 border-b border-line/80 bg-white/85 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl transition-[background-color,box-shadow] duration-200">
+  <nav aria-label="Navegación principal" class="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+    <BrandLogo tone="light" href="/" />
+
+    <!-- Desktop navigation -->
+    <ul class="hidden items-center gap-1 lg:flex">
+      <li class="relative">
+        <button
+          id="servicesMenuBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="servicesDropdown"
+          class={`inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full px-4 text-sm font-semibold transition-colors hover:bg-light hover:text-primary ${
+            currentPath.startsWith('/servicios') ? 'text-primary' : 'text-ink-soft'
+          }`}
+        >
+          Servicios
+          <IconChevronDown class="h-4 w-4 opacity-70" />
+        </button>
+
+        <div
+          id="servicesDropdown"
+          class="absolute left-0 top-full mt-2 hidden w-[560px] rounded-3xl border border-line bg-white p-4 shadow-2xl shadow-dark/15"
+        >
+          <div class="mb-3 flex items-center justify-between px-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">Catálogo Tinyacode</span>
+            <a href="/servicios/" class="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+              Ver todo
+              <IconArrowUpRight class="h-3.5 w-3.5" />
+            </a>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            {services.map((service) => (
+              <a
+                href={`/servicios/${service.slug}/`}
+                class="group flex items-start gap-3 rounded-2xl p-3 transition-colors hover:bg-light/70"
+              >
+                <span class="inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft px-2 font-mono text-[10px] font-extrabold text-primary-dark transition-colors group-hover:bg-primary group-hover:text-white">
+                  {service.badge}
+                </span>
+                <span class="min-w-0">
+                  <strong class="block truncate text-sm font-bold text-dark group-hover:text-primary">{service.shortName}</strong>
+                  <small class="block text-xs font-semibold text-muted">{formatPen(service.price)} · Pago único</small>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </li>
+
+      {primaryNav.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="inline-flex min-h-[42px] items-center rounded-full px-4 text-sm font-semibold text-ink-soft transition-colors hover:bg-light hover:text-primary"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a
+        href="/#contacto"
+        class="inline-flex min-h-[42px] items-center rounded-full px-4 text-sm font-bold text-dark transition-colors hover:bg-light hover:text-primary"
+      >
+        Cotizar
+      </a>
+      <Button href={waUrl} target="_blank" rel="noopener" variant="primary" size="sm">
+        <IconWhatsApp class="h-4 w-4" />
+        Hablemos
+      </Button>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      id="menuToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobileDrawer"
+      aria-label="Abrir menú"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl border border-line bg-white text-dark transition-colors hover:border-primary hover:text-primary lg:hidden"
+    >
+      <IconMenu class="h-5 w-5" />
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Drawer -->
+<div
+  id="mobileDrawer"
+  class="fixed inset-0 z-[70] hidden bg-dark/60 backdrop-blur-sm lg:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú de navegación"
+>
+  <div class="ml-auto flex h-full w-full max-w-sm flex-col bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl">
+    <div class="flex items-center justify-between border-b border-line pb-4">
+      <BrandLogo tone="light" size="sm" href="/" />
+      <button
+        type="button"
+        aria-label="Cerrar menú"
+        onclick="document.getElementById('menuToggle')?.click()"
+        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl border border-line text-dark"
+      >
+        <IconClose class="h-5 w-5" />
+      </button>
+    </div>
+
+    <div class="mt-5 flex-1 overflow-y-auto">
+      <p class="px-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">Navegación</p>
+      <ul class="mt-2 space-y-1">
+        <li>
+          <a href="/servicios/" class="flex min-h-[46px] items-center justify-between rounded-xl px-3 text-base font-bold text-dark hover:bg-light hover:text-primary">
+            Todos los servicios
+            <IconArrowUpRight class="h-4 w-4 text-primary" />
+          </a>
+        </li>
+        {primaryNav.map((link) => (
+          <li>
+            <a href={link.href} class="flex min-h-[46px] items-center rounded-xl px-3 text-base font-semibold text-ink-soft hover:bg-light hover:text-primary">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-6 px-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">Planes rápidos</p>
+      <div class="mt-2 grid grid-cols-1 gap-1.5">
+        {services.map((service) => (
+          <a
+            href={`/servicios/${service.slug}/`}
+            class="flex items-center justify-between rounded-xl border border-line/70 px-3 py-2.5 text-sm font-semibold text-dark hover:border-primary/40 hover:bg-light/60"
+          >
+            <span>{service.shortName}</span>
+            <span class="font-mono text-xs font-bold text-primary-dark">{formatPen(service.price)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-5 flex flex-col gap-2.5 border-t border-line pt-4">
+      <Button href="/#contacto" variant="outline" class="w-full">Cotizar proyecto</Button>
+      <Button href={waUrl} target="_blank" rel="noopener" variant="primary" class="w-full">
+        <IconWhatsApp class="h-4 w-4" />
+        Escribir por WhatsApp
+      </Button>
+    </div>
+  </div>
+</div>

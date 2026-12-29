@@ -1,0 +1,60 @@
+---
+import Eyebrow from '@atoms/Eyebrow.astro';
+import IconPause from '@icons/IconPause.astro';
+import IconPlay from '@icons/IconPlay.astro';
+import type { BrandItem } from '@data/types';
+
+interface Props {
+  brands: BrandItem[];
+}
+
+const { brands } = Astro.props;
+---
+<section aria-labelledby="clientBrandsTitle" class="bg-light py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <Eyebrow>Confían en nuestro trabajo</Eyebrow>
+        <h2 id="clientBrandsTitle" class="mt-2.5 text-2xl font-extrabold tracking-tight text-dark sm:text-3xl">
+          Marcas que ya hicieron equipo con Tinyacode.
+        </h2>
+      </div>
+      <button
+        id="brandMarqueeToggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Pausar logotipos"
+        class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-4 text-xs font-bold text-primary-dark transition-colors hover:border-primary hover:bg-primary-soft"
+      >
+        <span data-icon-pause><IconPause class="h-3.5 w-3.5" /></span>
+        <span data-icon-play class="hidden"><IconPlay class="h-3.5 w-3.5" /></span>
+        <span data-marquee-label>Pausar</span>
+      </button>
+    </div>
+
+    <div class="marquee-viewport mt-8 overflow-hidden rounded-3xl border border-line bg-white/80 py-5">
+      <div id="brandMarqueeTrack" class="marquee-track items-center">
+        {[0, 1].map((dup) => (
+          <div class="flex shrink-0 items-center gap-5 px-2.5" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {brands.map((brand) => (
+              <div class="flex min-h-[108px] w-52 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-line/80 bg-white px-5 py-4 shadow-sm">
+                {brand.logoUrl && (
+                  <img
+                    src={brand.logoUrl}
+                    alt={dup === 0 ? brand.name : ''}
+                    width="140"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-12 w-36 object-contain"
+                  />
+                )}
+                <span class="text-xs font-bold text-ink-soft">{brand.name}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

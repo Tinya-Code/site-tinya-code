@@ -1,0 +1,42 @@
+---
+import Eyebrow from '@atoms/Eyebrow.astro';
+import TechIcon from '@icons/TechIcon.astro';
+import SectionHeader from '@molecules/SectionHeader.astro';
+import TeamMemberCard from '@molecules/TeamMemberCard.astro';
+import type { TeamMember, TechItem } from '@data/types';
+
+interface Props {
+  members: TeamMember[];
+  stack: TechItem[];
+}
+
+const { members, stack } = Astro.props;
+---
+<section id="equipo" class="bg-light/70 py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <SectionHeader
+      eyebrow="El equipo detrás del código"
+      title="Personas reales, ideas claras y tecnología bien aplicada."
+      lead="Combinamos experiencia, creatividad y criterio técnico para convertir tus ideas en herramientas digitales listas para producir."
+    />
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      {members.map((member) => (
+        <TeamMemberCard member={member} />
+      ))}
+    </div>
+
+    <div class="mt-14 border-t border-line pt-10">
+      <Eyebrow>Herramientas de desarrollo</Eyebrow>
+      <h3 class="mt-2 text-xl font-extrabold text-dark">Tecnologías con las que construimos</h3>
+      <ul class="mt-6 flex flex-wrap gap-3" aria-label="Tecnologías utilizadas en nuestros proyectos">
+        {stack.map((item) => (
+          <li class="inline-flex min-h-[48px] items-center gap-2.5 rounded-2xl border border-line bg-white px-4 text-sm font-bold text-dark shadow-sm transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/40">
+            <TechIcon tech={item.id} class="h-5 w-5" />
+            <span>{item.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  fill: string;
+  variant?: 1 | 2 | 3;
+  class?: string;
+}
+const { fill, variant = 1, class: className = '' } = Astro.props;
+
+const paths = {
+  1: 'M0,64 C180,108 360,18 600,48 C840,78 1080,112 1440,36 L1440,120 L0,120 Z',
+  2: 'M0,44 C220,96 420,16 720,64 C1020,112 1240,28 1440,56 L1440,120 L0,120 Z',
+  3: 'M0,72 C240,24 520,104 820,56 C1080,16 1280,82 1440,42 L1440,120 L0,120 Z',
+};
+---
+<div aria-hidden="true" class={`pointer-events-none -mb-px w-full overflow-hidden leading-none ${className}`}>
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="block h-10 w-full sm:h-14 lg:h-[72px]">
+    <path d={paths[variant]} fill={fill} />
+  </svg>
+</div>

@@ -1,0 +1,26 @@
+@theme {
+  /* Tinyacode Official Brand Palette */
+  --color-primary: #8a51df;
+  --color-on-primary: #ffffff;
+  --color-accent: #fcad2f;
+  --color-accent-text: #2c1f4d;
+  --color-danger: #f13d49;
+
+  /* Surfaces & Neutrals anchored to #F9ECEB and #2C1F4D */
+  --color-surface: #ffffff;
+  --color-surface-raised: #f9eceb;
+  --color-surface-subtle: #f3e4e7;
+  --color-text: #2c1f4d;
+  --color-text-secondary: #4a3b6e;
+  --color-text-muted: #6c5d8a;
+  --color-border: #e6d7e4;
+  --color-border-input: #d2c1d6;
+  --color-border-strong: #6c5d8a;
+  --color-neutral: #6c5d8a;
+  --color-neutral-light: #9486ad;
+
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --text-label: 0.875rem;
+  --text-help: 0.75rem;
+  --text-section: 1.125rem;
+}

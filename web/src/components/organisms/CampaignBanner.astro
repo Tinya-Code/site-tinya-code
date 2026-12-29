@@ -1,0 +1,54 @@
+---
+import Button from '@atoms/Button.astro';
+import Eyebrow from '@atoms/Eyebrow.astro';
+import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+import IconCode from '@icons/IconCode.astro';
+import type { SiteSettings } from '@data/types';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+---
+{settings.activeBanner && (
+  <section class="bg-light pb-16 sm:pb-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="border-beam reveal-clip">
+        <div class="relative grid items-center gap-8 overflow-hidden rounded-[calc(1.5rem-2px)] bg-gradient-to-br from-dark-deep via-dark to-[#452780] p-8 text-white sm:p-12 lg:grid-cols-12">
+          <div class="pointer-events-none absolute -top-24 right-12 h-72 w-72 rounded-full bg-primary/40 blur-[90px]" aria-hidden="true"></div>
+
+          <div class="relative z-10 lg:col-span-8">
+            <Eyebrow tone="dark">Tu siguiente paso digital</Eyebrow>
+            <h2 class="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-balance sm:text-4xl">
+              {settings.campaignTitle}
+            </h2>
+            <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+              {settings.campaignDescription}
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <Button href="/#contacto" variant="secondary">
+                Cuéntanos tu idea
+                <IconArrowUpRight class="h-4 w-4" />
+              </Button>
+              <Button href="/servicios/" variant="outline-light">
+                Explorar servicios
+              </Button>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-center lg:col-span-4" aria-hidden="true">
+            <div class="relative flex h-44 w-44 items-center justify-center rounded-full border border-white/20">
+              <div class="flex h-32 w-32 -rotate-6 items-center justify-center rounded-3xl border border-white/25 bg-gradient-to-br from-primary to-primary-dark shadow-2xl">
+                <IconCode class="h-14 w-14 rotate-6 text-white" />
+              </div>
+              <span class="absolute -bottom-2 right-0 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold backdrop-blur-md">
+                Ideas → experiencias
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

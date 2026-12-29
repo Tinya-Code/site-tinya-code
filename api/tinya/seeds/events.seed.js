@@ -1,0 +1,46 @@
+import { defineSeed } from '@tinya-code/gas-admin';
+
+export const eventsSeed = defineSeed('events', {
+  keyField: 'id',
+  rows: [
+    {
+      id: 'evt-1',
+      title: 'Kickoff técnico con Amira Inmobiliaria',
+      eventType: 'meeting',
+      status: 'scheduled',
+      startDate: '2027-01-05',
+      endDate: '2027-01-05',
+      startTime: '10:00',
+      clientId: 'cli-amira',
+      projectId: 'prj-amira-portal',
+      meetingUrl: 'https://meet.google.com/',
+      notes: 'Revisar mapa de secciones y flujo de agenda de visitas.',
+    },
+    {
+      id: 'evt-2',
+      title: 'Demo Menú Digital QR — Bistró Barranco',
+      eventType: 'call',
+      status: 'scheduled',
+      startDate: '2027-01-07',
+      endDate: '2027-01-07',
+      startTime: '16:30',
+      clientId: 'cli-bistro-lima',
+      projectId: '',
+      meetingUrl: 'https://wa.me/51965432109',
+      notes: 'Mostrar panel de administración y actualización de precios.',
+    },
+    {
+      id: 'evt-3',
+      title: 'Entrega Release Tinyacode v2',
+      eventType: 'delivery',
+      status: 'scheduled',
+      startDate: '2027-01-20',
+      endDate: '2027-01-20',
+      startTime: '18:00',
+      clientId: 'cli-accessible-travel',
+      projectId: 'prj-tinyacode-web',
+      meetingUrl: '',
+      notes: 'Publicación en producción y verificación de sitemap en Search Console.',
+    },
+  ],
+});
