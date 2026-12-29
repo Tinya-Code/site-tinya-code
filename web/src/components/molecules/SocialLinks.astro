@@ -1,0 +1,49 @@
+---
+import IconFacebook from '@icons/IconFacebook.astro';
+import IconInstagram from '@icons/IconInstagram.astro';
+import IconTikTok from '@icons/IconTikTok.astro';
+import IconYouTube from '@icons/IconYouTube.astro';
+import type { SiteSettings } from '@data/types';
+
+interface Props {
+  settings: SiteSettings;
+  tone?: 'light' | 'dark';
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { settings, tone = 'dark', size = 'md', class: className = '' } = Astro.props;
+
+const links = [
+  { id: 'facebook', label: 'Facebook', url: settings.facebookUrl },
+  { id: 'instagram', label: 'Instagram', url: settings.instagramUrl },
+  { id: 'tiktok', label: 'TikTok', url: settings.tiktokUrl },
+  { id: 'youtube', label: 'YouTube', url: settings.youtubeUrl },
+].filter((item) => Boolean(item.url));
+
+const btnSize = size === 'sm' ? 'h-9 w-9' : 'h-10 w-10';
+const iconSize = size === 'sm' ? 'h-4 w-4' : 'h-[18px] w-[18px]';
+const toneClass =
+  tone === 'dark'
+    ? 'border-white/15 bg-white/5 text-white/85 hover:border-secondary hover:bg-secondary hover:text-dark'
+    : 'border-line bg-white text-dark hover:border-primary hover:bg-primary hover:text-white dark:border-white/15 dark:bg-night-elevated dark:text-white/85 dark:hover:border-secondary dark:hover:bg-secondary dark:hover:text-dark';
+---
+<ul class={`flex flex-wrap items-center gap-2.5 ${className}`} aria-label="Redes sociales de Tinyacode">
+  {links.map((item) => (
+    <li>
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Tinyacode en ${item.label}`}
+        title={item.label}
+        class={`inline-flex ${btnSize} items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-200 hover:-translate-y-0.5 active:scale-95 ${toneClass}`}
+      >
+        {item.id === 'facebook' && <IconFacebook class={iconSize} />}
+        {item.id === 'instagram' && <IconInstagram class={iconSize} />}
+        {item.id === 'tiktok' && <IconTikTok class={iconSize} />}
+        {item.id === 'youtube' && <IconYouTube class={iconSize} />}
+      </a>
+    </li>
+  ))}
+</ul>

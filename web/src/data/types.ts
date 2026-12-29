@@ -12,6 +12,10 @@ export interface SiteSettings {
   whatsappDefaultMessage: string;
   contactEmail: string;
   locationText: string;
+  facebookUrl: string;
+  tiktokUrl: string;
+  youtubeUrl: string;
+  instagramUrl: string;
   campaignTitle: string;
   campaignDescription: string;
   activeBanner: boolean;

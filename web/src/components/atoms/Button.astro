@@ -9,6 +9,7 @@ interface Props {
   class?: string;
   id?: string;
   ariaLabel?: string;
+  magnetic?: boolean;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   class: className = '',
   id,
   ariaLabel,
+  magnetic = false,
 } = Astro.props;
 
 const base =
@@ -35,12 +37,13 @@ const sizes = {
 const variants = {
   primary: 'bg-primary text-white shadow-lg shadow-primary/25 hover:bg-primary-dark hover:-translate-y-0.5',
   secondary: 'bg-secondary text-dark shadow-lg shadow-secondary/25 hover:bg-[#ffbe52] hover:-translate-y-0.5',
-  outline: 'border border-dark/20 bg-white text-dark hover:border-primary hover:text-primary',
+  outline:
+    'border border-dark/20 bg-white text-dark hover:border-primary hover:text-primary dark:border-white/20 dark:bg-night-elevated dark:text-white dark:hover:border-secondary dark:hover:text-secondary',
   'outline-light': 'border border-white/30 bg-white/5 text-white backdrop-blur-sm hover:bg-white/15 hover:border-white/60',
-  ghost: 'text-dark hover:bg-light hover:text-primary',
+  ghost: 'text-dark hover:bg-light hover:text-primary dark:text-white/90 dark:hover:bg-night-soft dark:hover:text-secondary',
 };
 
-const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+const classes = `${base} ${sizes[size]} ${variants[variant]} ${magnetic ? 'magnetic-btn' : ''} ${className}`;
 ---
 {href ? (
   <a id={id} href={href} target={target} rel={rel} aria-label={ariaLabel} class={classes}>

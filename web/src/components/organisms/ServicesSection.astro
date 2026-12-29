@@ -2,53 +2,52 @@
 import SectionHeader from '@molecules/SectionHeader.astro';
 import ServiceCard from '@molecules/ServiceCard.astro';
 import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
-import { categoryLabels } from '@data/services';
 import type { ServiceItem } from '@data/types';
+import type { Locale } from '@i18n/types';
+import { localizePath, useTranslations } from '@i18n/ui';
 
 interface Props {
   services: ServiceItem[];
   whatsappNumber: string;
   showDirectoryLink?: boolean;
+  locale?: Locale;
 }
 
-const { services, whatsappNumber, showDirectoryLink = true } = Astro.props;
-const categories = Object.entries(categoryLabels) as Array<[keyof typeof categoryLabels, string]>;
+const { services, whatsappNumber, showDirectoryLink = true, locale = 'es' } = Astro.props;
+const t = useTranslations(locale);
+const categories = Object.entries(t.services.categories) as Array<['all' | 'web' | 'systems' | 'nfc', string]>;
 ---
-<section id="servicios" class="bg-white py-20 sm:py-28">
+<section id="servicios" class="bg-white py-16 dark:bg-night sm:py-28">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <SectionHeader
-      eyebrow="Soluciones para cada etapa"
-      title="La herramienta adecuada para hacer avanzar tu negocio."
-      lead="Todos los precios publicados son de pago único. Filtra por categoría y revisa cada plan en detalle."
-    >
+    <SectionHeader eyebrow={t.services.eyebrow} title={t.services.title} lead={t.services.lead}>
       {showDirectoryLink && (
         <a
           slot="action"
-          href="/servicios/"
-          class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary transition-colors hover:text-primary-dark hover:underline"
+          href={localizePath('/servicios/', locale)}
+          class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary transition-colors hover:text-primary-dark hover:underline dark:text-secondary"
         >
-          Ver catálogo completo
+          {t.services.viewCatalog}
           <IconArrowUpRight class="h-4 w-4" />
         </a>
       )}
     </SectionHeader>
 
-    <!-- Category filter pills -->
+    <!-- Mobile-friendly horizontal snap filter bar -->
     <div
       data-filter-group="[data-service-card]"
       role="group"
-      aria-label="Filtrar servicios por categoría"
-      class="mt-8 flex flex-wrap gap-2"
+      aria-label={t.services.filterAria}
+      class="no-scrollbar mt-8 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
     >
       {categories.map(([key, label], index) => (
         <button
           type="button"
           data-filter-value={key}
           aria-pressed={index === 0 ? 'true' : 'false'}
-          class={`min-h-[42px] cursor-pointer rounded-full border px-5 text-xs font-extrabold uppercase tracking-wider transition-colors ${
+          class={`min-h-[42px] shrink-0 cursor-pointer rounded-full border px-5 text-xs font-extrabold uppercase tracking-wider transition-colors ${
             index === 0
               ? 'border-primary bg-primary text-white'
-              : 'border-line bg-white text-dark hover:border-primary/40 hover:bg-light'
+              : 'border-line bg-white text-dark hover:border-primary/40 hover:bg-light dark:border-white/15 dark:bg-night-elevated dark:text-white/90 dark:hover:border-secondary'
           }`}
         >
           {label}
@@ -56,9 +55,9 @@ const categories = Object.entries(categoryLabels) as Array<[keyof typeof categor
       ))}
     </div>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {services.map((service) => (
-        <ServiceCard service={service} whatsappNumber={whatsappNumber} />
+        <ServiceCard service={service} whatsappNumber={whatsappNumber} locale={locale} />
       ))}
     </div>
   </div>

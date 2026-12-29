@@ -1,4 +1,4 @@
-/* Advanced CSS animations for Tinyacode (scroll-driven, conic beam, ripples, spotlight). */
+/* Advanced CSS animations for Tinyacode (scroll-driven, conic beam, ripples, spotlight, tilt, magnetic). */
 
 @property --beam-angle {
   syntax: "<angle>";
@@ -26,6 +26,36 @@
     animation: tinya-progress-scale linear both;
     animation-timeline: scroll(root block);
   }
+}
+
+/* Staggered Hero entrance */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.hero-stagger-1 {
+  animation: hero-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.hero-stagger-2 {
+  animation: hero-enter 640ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.hero-stagger-3 {
+  animation: hero-enter 680ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+}
+
+.hero-stagger-4 {
+  animation: hero-enter 720ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
 }
 
 /* Scroll-driven reveals (progressive enhancement with IntersectionObserver fallback) */
@@ -77,13 +107,13 @@
   .reveal-up {
     animation: tinya-reveal-up linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 28%;
+    animation-range: entry 0% cover 26%;
   }
 
   .reveal-scale {
     animation: tinya-reveal-scale linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 28%;
+    animation-range: entry 0% cover 26%;
   }
 
   .reveal-clip {
@@ -103,13 +133,44 @@
 .reveal-fallback {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
-  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-fallback.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+/* Smooth FAQ accordion animation */
+details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    block-size 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms ease,
+    content-visibility 300ms allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Mobile drawer entrance */
+@keyframes drawer-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.drawer-panel {
+  animation: drawer-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Seamless infinite marquee */
@@ -219,17 +280,31 @@
   padding: 2px;
   background: conic-gradient(
     from var(--beam-angle),
-    rgba(138, 81, 223, 0.18) 0deg,
+    rgba(138, 81, 223, 0.22) 0deg,
     #8a51df 70deg,
     #fcad2f 140deg,
     #f13d49 200deg,
-    rgba(138, 81, 223, 0.18) 280deg
+    rgba(138, 81, 223, 0.22) 280deg
   );
   animation: beam-spin 6s linear infinite;
 }
 
-/* Fine-pointer radial spotlight glow */
+/* Fine-pointer magnetic CTA, 3D tilt, and radial spotlight glow */
 @media (hover: hover) and (pointer: fine) {
+  .magnetic-btn {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .tilt-card {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
   .spotlight-card {
     position: relative;
     overflow: hidden;
@@ -244,8 +319,17 @@
     transition: opacity 240ms ease;
     background: radial-gradient(
       340px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(138, 81, 223, 0.13),
+      rgba(138, 81, 223, 0.14),
       transparent 65%
+    );
+  }
+
+  html.dark .spotlight-card::before {
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(138, 81, 223, 0.28),
+      rgba(252, 173, 47, 0.08) 45%,
+      transparent 70%
     );
   }
 
@@ -260,10 +344,25 @@
   box-shadow: 0 12px 32px -18px rgba(44, 31, 77, 0.22);
 }
 
+html.dark .site-header.is-scrolled {
+  background-color: rgba(20, 14, 36, 0.94);
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.6);
+}
+
 /* Subtle dot grid backdrop for dark sections */
 .bg-tinya-grid {
   background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
   background-size: 26px 26px;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal snap bars */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Strictly honor reduced motion preferences */
@@ -274,10 +373,15 @@
     scroll-behavior: auto !important;
   }
 
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
   .reveal-up,
   .reveal-scale,
   .reveal-clip,
   .parallax-slow,
+  .drawer-panel,
   .animate-aurora,
   .animate-aurora-delayed,
   .animate-mascot-float,
@@ -291,7 +395,18 @@
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;
+    filter: none !important;
     clip-path: none !important;
+  }
+
+  .magnetic-btn,
+  .tilt-card {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  details::details-content {
+    transition: none !important;
   }
 
   .reveal-fallback {

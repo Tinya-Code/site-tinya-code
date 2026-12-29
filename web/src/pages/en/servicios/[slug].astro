@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceDetailView from '@organisms/ServiceDetailView.astro';
+import { getPublicSiteContent } from '@lib/content-service';
+import { buildServiceDetailSchema } from '@lib/seo';
+import type { ServiceItem } from '@data/types';
+
+export async function getStaticPaths() {
+  const { services } = await getPublicSiteContent('en');
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const locale = 'en';
+const { service } = Astro.props;
+const { settings, services } = await getPublicSiteContent(locale);
+---
+<BaseLayout
+  title={`${service.title} | Tinyacode`}
+  description={service.summary}
+  canonicalPath={`/en/servicios/${service.slug}/`}
+  locale={locale}
+  schema={buildServiceDetailSchema(service, locale)}
+>
+  <ServiceDetailView service={service} settings={settings} allServices={services} locale={locale} />
+</BaseLayout>

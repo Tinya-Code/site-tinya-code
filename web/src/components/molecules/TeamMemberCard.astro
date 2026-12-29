@@ -12,14 +12,14 @@ const avatarStyle =
     ? 'from-primary/90 to-dark text-white'
     : 'from-secondary to-accent text-dark';
 ---
-<article class="spotlight-card reveal-up flex flex-col gap-5 rounded-3xl border border-line bg-white p-6 shadow-sm sm:flex-row sm:items-center">
-  <div class={`flex h-32 w-full shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br sm:h-40 sm:w-36 ${avatarStyle}`}>
+<article class="spotlight-card reveal-up flex flex-col gap-5 rounded-3xl border border-line bg-white p-6 shadow-sm dark:border-white/10 dark:bg-night-elevated sm:flex-row sm:items-center">
+  <div class={`flex h-28 w-full shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br sm:h-40 sm:w-36 ${avatarStyle}`}>
     <span class="font-sans text-4xl font-black tracking-tighter">{member.initials}</span>
   </div>
   <div class="min-w-0">
-    <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary">{member.role}</p>
-    <h3 class="mt-1 text-2xl font-extrabold tracking-tight text-dark">{member.name}</h3>
+    <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-primary dark:text-secondary">{member.role}</p>
+    <h3 class="mt-1 text-2xl font-extrabold tracking-tight text-dark dark:text-white">{member.name}</h3>
     <Badge tone={member.tone === 'primary' ? 'soft' : 'secondary'} class="mt-2">{member.experience}</Badge>
-    <p class="mt-3 text-sm leading-relaxed text-muted">{member.bio}</p>
+    <p class="mt-3 text-sm leading-relaxed text-muted dark:text-[#C3B6DC]">{member.bio}</p>
   </div>
 </article>

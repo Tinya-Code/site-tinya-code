@@ -4,34 +4,34 @@ import TechIcon from '@icons/TechIcon.astro';
 import SectionHeader from '@molecules/SectionHeader.astro';
 import TeamMemberCard from '@molecules/TeamMemberCard.astro';
 import type { TeamMember, TechItem } from '@data/types';
+import type { Locale } from '@i18n/types';
+import { useTranslations } from '@i18n/ui';
 
 interface Props {
   members: TeamMember[];
   stack: TechItem[];
+  locale?: Locale;
 }
 
-const { members, stack } = Astro.props;
+const { members, stack, locale = 'es' } = Astro.props;
+const t = useTranslations(locale);
 ---
-<section id="equipo" class="bg-light/70 py-20 sm:py-28">
+<section id="equipo" class="bg-light/70 py-16 dark:bg-night-elevated sm:py-28">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <SectionHeader
-      eyebrow="El equipo detrás del código"
-      title="Personas reales, ideas claras y tecnología bien aplicada."
-      lead="Combinamos experiencia, creatividad y criterio técnico para convertir tus ideas en herramientas digitales listas para producir."
-    />
+    <SectionHeader eyebrow={t.team.eyebrow} title={t.team.title} lead={t.team.lead} />
 
-    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
       {members.map((member) => (
         <TeamMemberCard member={member} />
       ))}
     </div>
 
-    <div class="mt-14 border-t border-line pt-10">
-      <Eyebrow>Herramientas de desarrollo</Eyebrow>
-      <h3 class="mt-2 text-xl font-extrabold text-dark">Tecnologías con las que construimos</h3>
-      <ul class="mt-6 flex flex-wrap gap-3" aria-label="Tecnologías utilizadas en nuestros proyectos">
+    <div class="mt-12 border-t border-line pt-10 dark:border-white/10">
+      <Eyebrow>{t.team.stackEyebrow}</Eyebrow>
+      <h3 class="mt-2 text-xl font-extrabold text-dark dark:text-white">{t.team.stackTitle}</h3>
+      <ul class="mt-6 flex flex-wrap gap-2.5 sm:gap-3" aria-label={t.team.stackTitle}>
         {stack.map((item) => (
-          <li class="inline-flex min-h-[48px] items-center gap-2.5 rounded-2xl border border-line bg-white px-4 text-sm font-bold text-dark shadow-sm transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/40">
+          <li class="inline-flex min-h-[46px] items-center gap-2.5 rounded-2xl border border-line bg-white px-4 text-sm font-bold text-dark shadow-sm transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/40 dark:border-white/10 dark:bg-night-soft dark:text-white">
             <TechIcon tech={item.id} class="h-5 w-5" />
             <span>{item.label}</span>
           </li>

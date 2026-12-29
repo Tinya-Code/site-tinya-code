@@ -20,6 +20,10 @@ out-tsc/
 **/.env.local
 **/.env.*.local
 
+# Generated Angular environments (@tinya-code/angular-env-generator)
+admin/src/environments/environment.ts
+admin/src/environments/environment.prod.ts
+
 # Generated GAS bundles & deploy artifacts
 api/tinya/.generated/Code.js
 api/tinya/.generated/deploy.json

@@ -2,28 +2,33 @@
 import SectionHeader from '@molecules/SectionHeader.astro';
 import SolutionTile from '@molecules/SolutionTile.astro';
 import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+import type { Locale } from '@i18n/types';
+import { localizePath, useTranslations } from '@i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+const t = useTranslations(locale);
 ---
-<section id="soluciones" class="bg-white py-20 sm:py-28">
+<section id="soluciones" class="bg-white py-16 dark:bg-night sm:py-28">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <SectionHeader
-      eyebrow="Lo que podemos crear"
-      title="Una buena idea merece una gran presencia digital."
-      lead="Explora los formatos de solución que adaptamos a la personalidad y metas de tu negocio."
-    >
+    <SectionHeader eyebrow={t.solutions.eyebrow} title={t.solutions.title} lead={t.solutions.lead}>
       <a
         slot="action"
-        href="/servicios/"
-        class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary transition-colors hover:text-primary-dark hover:underline"
+        href={localizePath('/servicios/', locale)}
+        class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary transition-colors hover:text-primary-dark hover:underline dark:text-secondary"
       >
-        Ver todos los servicios
+        {t.solutions.viewAll}
         <IconArrowUpRight class="h-4 w-4" />
       </a>
     </SectionHeader>
 
-    <div class="mt-12 grid gap-8 md:grid-cols-3">
-      <SolutionTile index="01" eyebrow="Presencia digital" title="Páginas web" href="/servicios/diseno-web/" variant="web" />
-      <SolutionTile index="02" eyebrow="Comercio digital" title="Tiendas online" href="/servicios/tiendas-online/" variant="shop" />
-      <SolutionTile index="03" eyebrow="Experiencias conectadas" title="Soluciones NFC" href="/servicios/album-digital-nfc/" variant="nfc" />
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      <SolutionTile index="01" eyebrow={t.solutions.tile1Eyebrow} title={t.solutions.tile1Title} href={localizePath('/servicios/diseno-web/', locale)} variant="web" locale={locale} />
+      <SolutionTile index="02" eyebrow={t.solutions.tile2Eyebrow} title={t.solutions.tile2Title} href={localizePath('/servicios/tiendas-online/', locale)} variant="shop" locale={locale} />
+      <SolutionTile index="03" eyebrow={t.solutions.tile3Eyebrow} title={t.solutions.tile3Title} href={localizePath('/servicios/album-digital-nfc/', locale)} variant="nfc" locale={locale} />
     </div>
   </div>
 </section>

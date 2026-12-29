@@ -6,57 +6,62 @@ import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
 import IconCode from '@icons/IconCode.astro';
 import IconShield from '@icons/IconShield.astro';
 import type { SiteSettings } from '@data/types';
+import type { Locale } from '@i18n/types';
+import { localizePath, useTranslations } from '@i18n/ui';
 
 interface Props {
   settings: SiteSettings;
+  locale?: Locale;
 }
 
-const { settings } = Astro.props;
+const { settings, locale = 'es' } = Astro.props;
+const t = useTranslations(locale);
 ---
-<section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-dark-deep via-dark to-[#3d2670] text-white">
+<section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-dark-deep via-dark to-[#3d2670] text-white dark:from-[#0e091b] dark:via-night-elevated dark:to-[#2e1b57]">
   <div class="bg-tinya-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
 
-  <!-- Ambient drifting aurora orbs with scroll parallax -->
   <div class="parallax-slow pointer-events-none absolute -top-32 -right-24 h-[460px] w-[460px] rounded-full bg-primary/35 blur-[110px]" aria-hidden="true"></div>
   <div class="animate-aurora-delayed pointer-events-none absolute -bottom-32 -left-24 h-[380px] w-[380px] rounded-full bg-accent/20 blur-[100px]" aria-hidden="true"></div>
 
-  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 pt-16 pb-16 sm:px-8 lg:grid-cols-12 lg:pt-20 lg:pb-24">
+  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 pt-12 pb-14 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:pt-20 lg:pb-24">
     <div class="lg:col-span-7">
-      <Eyebrow tone="dark">{settings.heroEyebrow}</Eyebrow>
-      <h1 class="mt-5 text-4xl font-extrabold leading-[1.02] tracking-tight text-balance sm:text-5xl lg:text-6xl xl:text-[4.1rem]">
+      <div class="hero-stagger-1">
+        <Eyebrow tone="dark">{settings.heroEyebrow}</Eyebrow>
+      </div>
+      <h1 class="hero-stagger-2 mt-5 text-[2.35rem] font-extrabold leading-[1.03] tracking-tight text-balance sm:text-5xl lg:text-6xl xl:text-[4.1rem]">
         {settings.heroTitle} <span class="text-secondary">{settings.heroHighlight}</span>
       </h1>
-      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+      <p class="hero-stagger-3 mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
         {settings.heroDescription}
       </p>
 
-      <div class="mt-8 flex flex-wrap gap-3.5">
-        <Button href="/#contacto" variant="secondary" size="lg">
-          Cotizar proyecto
+      <div class="hero-stagger-4 mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
+        <Button href={localizePath('/#contacto', locale)} variant="secondary" size="lg" magnetic class="w-full sm:w-auto">
+          {t.hero.primaryCta}
           <IconArrowUpRight class="h-4 w-4" />
         </Button>
-        <Button href="/servicios/" variant="outline-light" size="lg">
-          Explorar soluciones
+        <Button href={localizePath('/servicios/', locale)} variant="outline-light" size="lg" class="w-full sm:w-auto">
+          {t.hero.secondaryCta}
         </Button>
       </div>
 
-      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-white/75">
+      <div class="hero-stagger-4 mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-semibold text-white/75">
         <span class="inline-flex items-center gap-2">
           <IconShield class="h-4 w-4 text-secondary" />
-          Pago único transparente
+          {t.hero.trust1}
         </span>
         <span class="inline-flex items-center gap-2">
           <IconCode class="h-4 w-4 text-secondary" />
-          Diseño &amp; código a medida
+          {t.hero.trust2}
         </span>
       </div>
     </div>
 
-    <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-      <div class="animate-mascot-float relative overflow-hidden rounded-[2rem] border border-white/20 bg-primary-soft/95 p-2 shadow-2xl shadow-black/40">
+    <div class="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+      <div class="tilt-card animate-mascot-float relative overflow-hidden rounded-[2rem] border border-white/20 bg-primary-soft/95 p-2 shadow-2xl shadow-black/40">
         <img
           src="/assets/tinyacode-mascota.webp"
-          alt="Tinya, la mascota tambor andino de Tinyacode, identidad visual de la marca"
+          alt="Tinya, mascota tambor andino de Tinyacode"
           width="1024"
           height="1024"
           fetchpriority="high"
@@ -66,17 +71,17 @@ const { settings } = Astro.props;
         />
       </div>
 
-      <div class="absolute -bottom-4 left-4 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-dark-deep/90 px-4 py-2.5 shadow-xl backdrop-blur-md sm:-left-6">
+      <div class="absolute -bottom-3 left-3 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-dark-deep/90 px-4 py-2.5 shadow-xl backdrop-blur-md sm:-left-6">
         <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-secondary text-dark">
           <IconCode class="h-4 w-4" />
         </span>
         <div>
-          <strong class="block text-xs font-extrabold text-white">Atención nacional</strong>
-          <small class="block text-[11px] text-white/70">Lima · Todo el Perú</small>
+          <strong class="block text-xs font-extrabold text-white">{t.hero.badgeTitle}</strong>
+          <small class="block text-[11px] text-white/70">{t.hero.badgeSub}</small>
         </div>
       </div>
     </div>
   </div>
 
-  <WaveDivider fill="#F9ECEB" variant={1} />
+  <WaveDivider fill="#F9ECEB" darkFill="#1E1436" variant={1} />
 </section>

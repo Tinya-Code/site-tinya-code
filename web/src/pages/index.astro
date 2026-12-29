@@ -15,24 +15,27 @@ import { processSteps, teamMembers, techStack } from '@data/home';
 import { getPublicSiteContent } from '@lib/content-service';
 import { buildOrganizationSchema } from '@lib/seo';
 
-const { settings, services, testimonials, brands, faqs } = await getPublicSiteContent();
+const locale = 'es';
+const { settings, services, testimonials, brands, faqs } = await getPublicSiteContent(locale);
 const homeFaqs = faqs.filter((f) => !f.scope || f.scope === 'home');
 ---
 <BaseLayout
   title="Desarrollo web y soluciones digitales en Perú | Tinyacode"
   description="Diseño de páginas web, tiendas online, sistemas de venta y soluciones NFC para negocios en Lima y todo el Perú. Conoce los servicios de Tinyacode."
   canonicalPath="/"
-  schema={buildOrganizationSchema(settings)}
+  locale={locale}
+  preloadHero={true}
+  schema={buildOrganizationSchema(settings, locale, homeFaqs)}
 >
-  <HeroSection settings={settings} />
-  <BrandMarqueeSection brands={brands} />
-  <CampaignBanner settings={settings} />
-  <SolutionsShowcase />
-  <TestimonialsSection testimonials={testimonials} whatsappNumber={settings.whatsappNumber} />
-  <ServicesSection services={services} whatsappNumber={settings.whatsappNumber} />
-  <NfcDemoSection />
-  <ProcessSection steps={processSteps} />
-  <TeamStackSection members={teamMembers} stack={techStack} />
-  <FaqSection faqs={homeFaqs} />
-  <ContactSection settings={settings} services={services} />
+  <HeroSection settings={settings} locale={locale} />
+  <BrandMarqueeSection brands={brands} locale={locale} />
+  <CampaignBanner settings={settings} locale={locale} />
+  <SolutionsShowcase locale={locale} />
+  <TestimonialsSection testimonials={testimonials} whatsappNumber={settings.whatsappNumber} locale={locale} />
+  <ServicesSection services={services} whatsappNumber={settings.whatsappNumber} locale={locale} />
+  <NfcDemoSection locale={locale} />
+  <ProcessSection steps={processSteps} locale={locale} />
+  <TeamStackSection members={teamMembers} stack={techStack} locale={locale} />
+  <FaqSection faqs={homeFaqs} locale={locale} />
+  <ContactSection settings={settings} services={services} locale={locale} />
 </BaseLayout>

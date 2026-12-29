@@ -8,11 +8,11 @@ const { tone = 'light', href = '/', size = 'md' } = Astro.props;
 const imgSize = size === 'sm' ? 'h-9 w-9' : 'h-10 w-10';
 const textSize = size === 'sm' ? 'text-lg' : 'text-xl';
 ---
-<a href={href} class="inline-flex items-center gap-2.5 font-extrabold tracking-tight no-underline group" aria-label="Tinyacode, inicio">
+<a href={href} class="group inline-flex items-center gap-2.5 font-extrabold tracking-tight no-underline" aria-label="Tinyacode">
   <span class={`relative inline-flex ${imgSize} items-center justify-center overflow-hidden rounded-xl shadow-md shadow-primary/25 transition-transform duration-200 group-hover:scale-105`}>
     <img src="/assets/tinyacode-mark.svg" alt="" width="40" height="40" class="h-full w-full object-cover" />
   </span>
-  <span class={`${textSize} leading-none ${tone === 'dark' ? 'text-white' : 'text-dark'}`}>
-    Tinya<span class={tone === 'dark' ? 'text-secondary' : 'text-primary'}>Code</span>
+  <span class={`${textSize} leading-none ${tone === 'dark' ? 'text-white' : 'text-dark dark:text-white'}`}>
+    Tinya<span class={tone === 'dark' ? 'text-secondary' : 'text-primary dark:text-secondary'}>Code</span>
   </span>
 </a>

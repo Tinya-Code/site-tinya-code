@@ -41,5 +41,9 @@ export const siteSettingsSchema: ResourceSchema = {
     { key: 'contactEmail', type: 'email', label: 'Correo de contacto', required: true, section: 'contact', width: 6 },
     { key: 'locationText', type: 'text', label: 'Ubicación mostrada', section: 'contact', width: 12 },
     { key: 'whatsappDefaultMessage', type: 'text', label: 'Mensaje inicial de WhatsApp', section: 'contact', width: 12 },
+    { key: 'facebookUrl', type: 'url', label: 'Facebook URL', section: 'contact', width: 6 },
+    { key: 'instagramUrl', type: 'url', label: 'Instagram URL', section: 'contact', width: 6 },
+    { key: 'tiktokUrl', type: 'url', label: 'TikTok URL', section: 'contact', width: 6 },
+    { key: 'youtubeUrl', type: 'url', label: 'YouTube URL', section: 'contact', width: 6 },
   ],
 };

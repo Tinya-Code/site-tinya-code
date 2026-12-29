@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServicesDirectoryView from '@organisms/ServicesDirectoryView.astro';
+import { getPublicSiteContent } from '@lib/content-service';
+import { buildServicesCollectionSchema } from '@lib/seo';
+
+const locale = 'en';
+const { settings, services } = await getPublicSiteContent(locale);
+---
+<BaseLayout
+  title="Digital Services for Businesses in Peru | Tinyacode"
+  description="Explore Tinyacode services: web design, e-commerce, point of sale systems, QR digital menus, and NFC experiences."
+  canonicalPath="/en/servicios/"
+  locale={locale}
+  schema={buildServicesCollectionSchema(services, locale)}
+>
+  <ServicesDirectoryView settings={settings} services={services} locale={locale} />
+</BaseLayout>

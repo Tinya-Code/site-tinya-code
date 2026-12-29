@@ -3,41 +3,49 @@ import Eyebrow from '@atoms/Eyebrow.astro';
 import IconPause from '@icons/IconPause.astro';
 import IconPlay from '@icons/IconPlay.astro';
 import type { BrandItem } from '@data/types';
+import type { Locale } from '@i18n/types';
+import { useTranslations } from '@i18n/ui';
 
 interface Props {
   brands: BrandItem[];
+  locale?: Locale;
 }
 
-const { brands } = Astro.props;
+const { brands, locale = 'es' } = Astro.props;
+const t = useTranslations(locale);
 ---
-<section aria-labelledby="clientBrandsTitle" class="bg-light py-16 sm:py-20">
+<section aria-labelledby="clientBrandsTitle" class="bg-light py-14 dark:bg-night-elevated sm:py-20">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
       <div>
-        <Eyebrow>Confían en nuestro trabajo</Eyebrow>
-        <h2 id="clientBrandsTitle" class="mt-2.5 text-2xl font-extrabold tracking-tight text-dark sm:text-3xl">
-          Marcas que ya hicieron equipo con Tinyacode.
+        <Eyebrow>{t.brands.eyebrow}</Eyebrow>
+        <h2 id="clientBrandsTitle" class="mt-2.5 text-2xl font-extrabold tracking-tight text-dark dark:text-white sm:text-3xl">
+          {t.brands.title}
         </h2>
       </div>
       <button
         id="brandMarqueeToggle"
         type="button"
         aria-pressed="false"
-        aria-label="Pausar logotipos"
-        class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-4 text-xs font-bold text-primary-dark transition-colors hover:border-primary hover:bg-primary-soft"
+        aria-label={t.brands.pauseAria}
+        data-pause-label={t.brands.pause}
+        data-resume-label={t.brands.resume}
+        data-pause-aria={t.brands.pauseAria}
+        data-resume-aria={t.brands.resumeAria}
+        class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-4 text-xs font-bold text-primary-dark transition-colors hover:border-primary hover:bg-primary-soft dark:border-white/15 dark:bg-night-soft dark:text-secondary"
       >
         <span data-icon-pause><IconPause class="h-3.5 w-3.5" /></span>
         <span data-icon-play class="hidden"><IconPlay class="h-3.5 w-3.5" /></span>
-        <span data-marquee-label>Pausar</span>
+        <span data-marquee-label>{t.brands.pause}</span>
       </button>
     </div>
 
-    <div class="marquee-viewport mt-8 overflow-hidden rounded-3xl border border-line bg-white/80 py-5">
+    <div class="marquee-viewport mt-8 overflow-hidden rounded-3xl border border-line bg-white/80 py-5 dark:border-white/10 dark:bg-night/60">
       <div id="brandMarqueeTrack" class="marquee-track items-center">
         {[0, 1].map((dup) => (
-          <div class="flex shrink-0 items-center gap-5 px-2.5" aria-hidden={dup === 1 ? 'true' : undefined}>
+          <div class="flex shrink-0 items-center gap-4 px-2 sm:gap-5 sm:px-2.5" aria-hidden={dup === 1 ? 'true' : undefined}>
             {brands.map((brand) => (
-              <div class="flex min-h-[108px] w-52 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-line/80 bg-white px-5 py-4 shadow-sm">
+              <div class="flex min-h-[104px] w-44 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-line/80 bg-white px-4 py-4 shadow-sm dark:border-white/10 dark:bg-white/95 sm:w-52 sm:px-5">
                 {brand.logoUrl && (
                   <img
                     src={brand.logoUrl}
@@ -46,10 +54,11 @@ const { brands } = Astro.props;
                     height="56"
                     loading="lazy"
                     decoding="async"
-                    class="h-12 w-36 object-contain"
+                    onerror="this.style.display='none'"
+                    class="h-11 w-32 object-contain sm:h-12 sm:w-36"
                   />
                 )}
-                <span class="text-xs font-bold text-ink-soft">{brand.name}</span>
+                <span class="text-center text-xs font-bold text-ink-soft">{brand.name}</span>
               </div>
             ))}
           </div>

@@ -1,21 +1,12 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Badge from '@atoms/Badge.astro';
-import Button from '@atoms/Button.astro';
-import Eyebrow from '@atoms/Eyebrow.astro';
-import WaveDivider from '@atoms/WaveDivider.astro';
-import Breadcrumbs from '@molecules/Breadcrumbs.astro';
-import FaqItem from '@molecules/FaqItem.astro';
-import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
-import IconCheck from '@icons/IconCheck.astro';
-import IconWhatsApp from '@icons/IconWhatsApp.astro';
+import ServiceDetailView from '@organisms/ServiceDetailView.astro';
 import { getPublicSiteContent } from '@lib/content-service';
-import { buildWhatsAppUrl, calcDiscountPercent, formatPen } from '@lib/format';
 import { buildServiceDetailSchema } from '@lib/seo';
 import type { ServiceItem } from '@data/types';
 
 export async function getStaticPaths() {
-  const { services } = await getPublicSiteContent();
+  const { services } = await getPublicSiteContent('es');
   return services.map((service) => ({
     params: { slug: service.slug },
     props: { service },
@@ -26,242 +17,16 @@ interface Props {
   service: ServiceItem;
 }
 
+const locale = 'es';
 const { service } = Astro.props;
-const { settings, services } = await getPublicSiteContent();
-const discount = calcDiscountPercent(service.price, service.oldPrice);
-const waUrl = buildWhatsAppUrl(
-  settings.whatsappNumber,
-  `Hola Tinyacode, me interesa el servicio de ${service.title}. Quisiera recibir más información y una cotización.`,
-);
-const relatedServices = service.relatedSlugs
-  .map((slug) => services.find((s) => s.slug === slug))
-  .filter((item): item is ServiceItem => Boolean(item));
+const { settings, services } = await getPublicSiteContent(locale);
 ---
 <BaseLayout
   title={`${service.title} en Perú | Tinyacode`}
   description={service.summary}
   canonicalPath={`/servicios/${service.slug}/`}
-  schema={buildServiceDetailSchema(service)}
+  locale={locale}
+  schema={buildServiceDetailSchema(service, locale)}
 >
-  <!-- Service Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-dark-deep via-dark to-[#45247d] pt-14 text-white sm:pt-20">
-    <div class="bg-tinya-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
-    <div class="relative z-10 mx-auto max-w-7xl px-5 pb-20 sm:px-8">
-      <Breadcrumbs
-        items={[
-          { label: 'Inicio', href: '/' },
-          { label: 'Servicios', href: '/servicios/' },
-          { label: service.shortName },
-        ]}
-      />
-
-      <div class="mt-8 grid items-center gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <Eyebrow tone="dark">{service.categoryLabel} · Tinyacode</Eyebrow>
-          <h1 transition:name={`service-title-${service.slug}`} class="mt-4 text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-5xl lg:text-6xl">
-            {service.title}
-          </h1>
-          <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            {service.description}
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <Button href={waUrl} target="_blank" rel="noopener" variant="secondary" size="lg">
-              <IconWhatsApp class="h-5 w-5" />
-              Solicitar cotización
-            </Button>
-            <Button href="#incluye" variant="outline-light" size="lg">
-              Ver qué incluye
-            </Button>
-          </div>
-        </div>
-
-        <div class="mx-auto w-full max-w-sm lg:col-span-5">
-          <div class="relative overflow-hidden rounded-[2rem] border border-white/25 bg-primary-soft p-2 shadow-2xl">
-            <img
-              src="/assets/tinyacode-mascota.webp"
-              alt="Tinya, mascota de Tinyacode"
-              width="480"
-              height="480"
-              class="aspect-square w-full rounded-[1.5rem] object-cover"
-            />
-            <span
-              transition:name={`service-badge-${service.slug}`}
-              class="absolute right-4 bottom-4 rounded-full bg-dark-deep/90 px-4 py-1.5 text-xs font-bold text-white backdrop-blur-md"
-            >
-              {service.badge} · Pago único
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <WaveDivider fill="#FFFFFF" variant={1} />
-  </section>
-
-  <!-- Proof strip -->
-  <div class="relative z-20 mx-auto -mt-8 max-w-7xl px-5 sm:px-8">
-    <div class="grid gap-4 md:grid-cols-3">
-      <div class="rounded-2xl border border-line bg-white p-5 shadow-lg shadow-dark/5">
-        <strong class="block text-sm font-extrabold text-primary-dark">Pago único</strong>
-        <span class="mt-1 block text-xs text-muted">Precio publicado para el alcance indicado.</span>
-      </div>
-      <div class="rounded-2xl border border-line bg-white p-5 shadow-lg shadow-dark/5">
-        <strong class="block text-sm font-extrabold text-primary-dark">Atención en todo el Perú</strong>
-        <span class="mt-1 block text-xs text-muted">Coordinación por WhatsApp y videollamada.</span>
-      </div>
-      <div class="rounded-2xl border border-line bg-white p-5 shadow-lg shadow-dark/5">
-        <strong class="block text-sm font-extrabold text-primary-dark">Soporte por {service.supportDays} días</strong>
-        <span class="mt-1 block text-xs text-muted">Acompañamiento técnico después de la entrega.</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- What's included + Sticky Price Card -->
-  <section id="incluye" class="bg-white py-20 sm:py-24">
-    <div class="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <Eyebrow>Conoce la solución</Eyebrow>
-        <h2 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-dark sm:text-4xl">
-          Todo lo que necesitas para avanzar con claridad.
-        </h2>
-        <p class="mt-4 text-base leading-relaxed text-ink-soft">{service.description}</p>
-        <p class="mt-3 text-sm leading-relaxed text-muted">
-          Antes de comenzar revisamos tus objetivos, el contenido disponible y las necesidades de tu negocio para confirmar el alcance exacto.
-        </p>
-
-        <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">
-          {service.features.map((feature) => (
-            <li class="flex items-start gap-3 rounded-2xl border border-line bg-light/40 p-4 text-sm font-medium text-dark">
-              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white">
-                <IconCheck class="h-3 w-3" />
-              </span>
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <aside class="border-beam lg:sticky lg:top-28 lg:col-span-5">
-        <div class="rounded-[calc(1.5rem-2px)] bg-white p-7 shadow-xl shadow-primary/10">
-          <div class="flex items-center justify-between gap-2">
-            <Badge tone="soft">{service.shortName}</Badge>
-            {discount > 0 && <Badge tone="accent">Ahorras {discount}%</Badge>}
-          </div>
-
-          <div class="mt-5 flex flex-wrap items-baseline gap-3">
-            <strong class="text-5xl font-extrabold tracking-tight text-dark tabular-nums">{formatPen(service.price)}</strong>
-            {service.oldPrice && service.oldPrice > service.price && (
-              <del class="text-lg font-medium text-muted tabular-nums">{formatPen(service.oldPrice)}</del>
-            )}
-          </div>
-          <p class="mt-2 text-xs leading-relaxed text-muted">{service.priceNote}</p>
-
-          <ul class="mt-6 space-y-2.5 border-t border-line pt-5 text-sm text-ink-soft">
-            {service.features.map((f) => (
-              <li class="flex items-start gap-2">
-                <IconCheck class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div class="mt-7 flex flex-col gap-2.5">
-            <Button href={waUrl} target="_blank" rel="noopener" variant="primary" size="lg" class="w-full">
-              <IconWhatsApp class="h-5 w-5" />
-              Cotizar por WhatsApp
-            </Button>
-            <Button href={`/?servicio=${encodeURIComponent(service.shortName)}#contacto`} variant="outline" class="w-full">
-              Enviar consulta por formulario
-            </Button>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Benefits -->
-  <section class="bg-light/70 py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <Eyebrow>Beneficios</Eyebrow>
-      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
-        ¿Qué aporta esta solución a tu negocio?
-      </h2>
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {service.benefits.map((b) => (
-          <article class="reveal-up rounded-3xl border border-line bg-white p-6 shadow-sm">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft font-mono text-xs font-extrabold text-primary-dark">
-              {b.number}
-            </span>
-            <h3 class="mt-5 text-lg font-extrabold text-dark">{b.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">{b.description}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 4-stage process -->
-  <section class="bg-dark py-20 text-white sm:py-24">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <Eyebrow tone="dark">Cómo trabajamos</Eyebrow>
-      <h2 class="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-        Un proceso claro, de principio a fin.
-      </h2>
-      <div class="mt-10 grid gap-6 border-y border-white/15 py-8 sm:grid-cols-2 lg:grid-cols-4">
-        {service.processSteps.map((st) => (
-          <div>
-            <span class="font-mono text-xs font-extrabold uppercase tracking-[0.14em] text-secondary">{st.step}</span>
-            <p class="mt-3 text-sm leading-relaxed text-white/80">{st.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Service FAQs -->
-  <section class="bg-white py-20 sm:py-24">
-    <div class="mx-auto max-w-4xl px-5 sm:px-8">
-      <Eyebrow>Preguntas frecuentes</Eyebrow>
-      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
-        Resolvemos tus dudas antes de iniciar.
-      </h2>
-      <div class="mt-8 border-t border-line">
-        {service.faqs.map((faq) => (
-          <FaqItem item={faq} />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Related services -->
-  {relatedServices.length > 0 && (
-    <section class="bg-light/70 py-16 sm:py-20">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <Eyebrow>Explora otras soluciones</Eyebrow>
-            <h2 class="mt-2 text-2xl font-extrabold text-dark sm:text-3xl">También podemos ayudarte con esto.</h2>
-          </div>
-          <a href="/servicios/" class="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
-            Ver todos los servicios
-            <IconArrowUpRight class="h-4 w-4" />
-          </a>
-        </div>
-        <div class="mt-8 grid gap-4 md:grid-cols-3">
-          {relatedServices.map((rel) => (
-            <a
-              href={`/servicios/${rel.slug}/`}
-              class="group flex flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
-            >
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">{rel.categoryLabel}</span>
-              <strong class="mt-3 text-lg font-extrabold text-dark group-hover:text-primary">{rel.title}</strong>
-              <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-muted">
-                {formatPen(rel.price)} · Ver detalle
-                <IconArrowUpRight class="h-3.5 w-3.5" />
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+  <ServiceDetailView service={service} settings={settings} allServices={services} locale={locale} />
 </BaseLayout>

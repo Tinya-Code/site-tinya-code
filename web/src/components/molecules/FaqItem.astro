@@ -7,12 +7,12 @@ interface Props {
 
 const { item } = Astro.props;
 ---
-<details class="group border-b border-line py-5">
-  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-dark transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+<details class="group border-b border-line py-5 dark:border-white/10">
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-dark transition-colors hover:text-primary dark:text-white dark:hover:text-secondary [&::-webkit-details-marker]:hidden">
     <span>{item.question}</span>
-    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-light text-lg font-medium text-primary transition-transform duration-200 group-open:rotate-45 group-open:bg-primary group-open:text-white" aria-hidden="true">
+    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-light text-lg font-medium text-primary transition-transform duration-200 group-open:rotate-45 group-open:bg-primary group-open:text-white dark:bg-primary/25 dark:text-secondary dark:group-open:bg-secondary dark:group-open:text-dark" aria-hidden="true">
       +
     </span>
   </summary>
-  <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{item.answer}</p>
+  <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted dark:text-[#C3B6DC] sm:text-base">{item.answer}</p>
 </details>

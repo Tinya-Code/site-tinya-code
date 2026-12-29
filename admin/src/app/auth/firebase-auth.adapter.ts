@@ -2,7 +2,6 @@ import { initializeApp, type FirebaseApp } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
-  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   type Auth,
@@ -16,27 +15,27 @@ export class AppFirebaseAuthAdapter implements FirebaseAuthAdapter {
 
   private getAuthOrThrow(): Auth {
     if (this.authInstance) return this.authInstance;
-    const { apiKey, authDomain, projectId, appId } = environment.firebase;
+    const { apiKey, projectId } = environment.firebase;
     if (!apiKey || !projectId) {
       throw new Error(
         'Configura environment.firebase (apiKey, authDomain, projectId, appId) antes de iniciar sesión con Firebase.',
       );
     }
-    this.app = initializeApp({ apiKey, authDomain, projectId, appId });
+    this.app = initializeApp(environment.firebase);
     this.authInstance = getAuth(this.app);
     return this.authInstance;
   }
 
   async signInWithGoogle(): Promise<string> {
     const auth = this.getAuthOrThrow();
-    const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const cred = await signInWithPopup(auth, provider);
     return cred.user.getIdToken();
   }
 
-  async signInWithEmailAndPassword(email: string, password: string): Promise<string> {
-    const auth = this.getAuthOrThrow();
-    const cred = await signInWithEmailAndPassword(auth, email, password);
-    return cred.user.getIdToken();
+  async signInWithEmailAndPassword(): Promise<string> {
+    throw new Error('El inicio de sesión con contraseña está deshabilitado. Usa Google.');
   }
 
   async signOut(): Promise<void> {

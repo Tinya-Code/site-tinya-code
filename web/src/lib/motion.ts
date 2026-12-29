@@ -1,7 +1,33 @@
 // Client-side progressive enhancement wired to Astro View Transitions.
 
+const THEME_KEY = 'tinyacode-theme';
+
 function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function syncThemeButtons(): void {
+  const isDark = document.documentElement.classList.contains('dark');
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(isDark));
+    const darkLabel = btn.dataset.labelDark || 'Enable dark mode';
+    const lightLabel = btn.dataset.labelLight || 'Enable light mode';
+    btn.setAttribute('aria-label', isDark ? lightLabel : darkLabel);
+  });
+  const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#140E24' : '#2C1F4D');
+}
+
+function applyStoredTheme(): void {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    const shouldBeDark =
+      saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', shouldBeDark);
+  } catch {
+    // ignore storage restrictions
+  }
+  syncThemeButtons();
 }
 
 let activeController: AbortController | null = null;
@@ -16,6 +42,25 @@ export function initTinyacodeMotion(): void {
 
   activeController = new AbortController();
   const { signal } = activeController;
+
+  // 0. Dark mode toggle wiring
+  syncThemeButtons();
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        try {
+          localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+        } catch {
+          // ignore storage restrictions
+        }
+        syncThemeButtons();
+      },
+      { signal },
+    );
+  });
 
   // 1. Scroll header elevation + reading progress bar fallback
   const header = document.querySelector<HTMLElement>('.site-header');
@@ -45,7 +90,7 @@ export function initTinyacodeMotion(): void {
           obs.unobserve(entry.target);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
     );
     revealNodes.forEach((node) => {
       node.classList.add('reveal-fallback');
@@ -53,17 +98,59 @@ export function initTinyacodeMotion(): void {
     });
   }
 
-  // 3. Fine-pointer radial spotlight glow
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  // 3. Fine-pointer spotlight, magnetic CTA & 3D tilt
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
     document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
       card.addEventListener(
         'pointermove',
         (event) => {
           const rect = card.getBoundingClientRect();
-          const x = event.clientX - rect.left;
-          const y = event.clientY - rect.top;
-          card.style.setProperty('--mx', `${x}px`);
-          card.style.setProperty('--my', `${y}px`);
+          card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+        },
+        { passive: true, signal },
+      );
+    });
+
+    document.querySelectorAll<HTMLElement>('.magnetic-btn').forEach((el) => {
+      el.addEventListener(
+        'pointermove',
+        (event) => {
+          const rect = el.getBoundingClientRect();
+          const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.14;
+          const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.18;
+          el.style.setProperty('--mag-x', `${Math.max(-6, Math.min(6, dx))}px`);
+          el.style.setProperty('--mag-y', `${Math.max(-5, Math.min(5, dy))}px`);
+        },
+        { passive: true, signal },
+      );
+      el.addEventListener(
+        'pointerleave',
+        () => {
+          el.style.setProperty('--mag-x', '0px');
+          el.style.setProperty('--mag-y', '0px');
+        },
+        { passive: true, signal },
+      );
+    });
+
+    document.querySelectorAll<HTMLElement>('.tilt-card').forEach((el) => {
+      el.addEventListener(
+        'pointermove',
+        (event) => {
+          const rect = el.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / rect.width - 0.5;
+          const py = (event.clientY - rect.top) / rect.height - 0.5;
+          el.style.setProperty('--ry', `${(px * 8).toFixed(2)}deg`);
+          el.style.setProperty('--rx', `${(-py * 8).toFixed(2)}deg`);
+        },
+        { passive: true, signal },
+      );
+      el.addEventListener(
+        'pointerleave',
+        () => {
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
         },
         { passive: true, signal },
       );
@@ -77,7 +164,7 @@ export function initTinyacodeMotion(): void {
     if (!menuToggle || !mobileDrawer) return;
     mobileDrawer.classList.add('hidden');
     menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menú');
+    menuToggle.setAttribute('aria-label', menuToggle.dataset.openLabel || 'Abrir menú');
     document.body.classList.remove('overflow-hidden');
   };
 
@@ -91,9 +178,16 @@ export function initTinyacodeMotion(): void {
         } else {
           mobileDrawer.classList.remove('hidden');
           menuToggle.setAttribute('aria-expanded', 'true');
-          menuToggle.setAttribute('aria-label', 'Cerrar menú');
+          menuToggle.setAttribute('aria-label', menuToggle.dataset.closeLabel || 'Cerrar menú');
           document.body.classList.add('overflow-hidden');
         }
+      },
+      { signal },
+    );
+    mobileDrawer.addEventListener(
+      'click',
+      (e) => {
+        if (e.target === mobileDrawer) closeDrawer();
       },
       { signal },
     );
@@ -161,11 +255,20 @@ export function initTinyacodeMotion(): void {
       () => {
         const paused = marqueeTrack.classList.toggle('is-paused');
         marqueeToggle.setAttribute('aria-pressed', String(paused));
-        marqueeToggle.setAttribute('aria-label', paused ? 'Reanudar logotipos' : 'Pausar logotipos');
+        marqueeToggle.setAttribute(
+          'aria-label',
+          paused
+            ? marqueeToggle.dataset.resumeAria || 'Reanudar'
+            : marqueeToggle.dataset.pauseAria || 'Pausar',
+        );
         const label = marqueeToggle.querySelector<HTMLElement>('[data-marquee-label]');
         const pauseIcon = marqueeToggle.querySelector<HTMLElement>('[data-icon-pause]');
         const playIcon = marqueeToggle.querySelector<HTMLElement>('[data-icon-play]');
-        if (label) label.textContent = paused ? 'Reanudar' : 'Pausar';
+        if (label) {
+          label.textContent = paused
+            ? marqueeToggle.dataset.resumeLabel || 'Reanudar'
+            : marqueeToggle.dataset.pauseLabel || 'Pausar';
+        }
         if (pauseIcon) pauseIcon.classList.toggle('hidden', paused);
         if (playIcon) playIcon.classList.toggle('hidden', !paused);
       },
@@ -173,7 +276,7 @@ export function initTinyacodeMotion(): void {
     );
   }
 
-  // 7. Interactive category filter (home services section & /servicios/ directory)
+  // 7. Interactive category filter
   document.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {
     const targetSelector = group.dataset.filterGroup;
     if (!targetSelector) return;
@@ -192,8 +295,11 @@ export function initTinyacodeMotion(): void {
             b.classList.toggle('text-white', active);
             b.classList.toggle('border-primary', active);
             b.classList.toggle('bg-white', !active);
+            b.classList.toggle('dark:bg-night-elevated', !active);
             b.classList.toggle('text-dark', !active);
+            b.classList.toggle('dark:text-white/90', !active);
             b.classList.toggle('border-line', !active);
+            b.classList.toggle('dark:border-white/15', !active);
           });
           items.forEach((item) => {
             const cat = item.dataset.category || '';
@@ -205,7 +311,7 @@ export function initTinyacodeMotion(): void {
     });
   });
 
-  // 8. Interactive NFC demo switcher
+  // 8. Interactive NFC demo switcher (localized status messages)
   const nfcKeychain = document.getElementById('nfcKeychain');
   const nfcScreenAlbum = document.getElementById('nfcScreenAlbum');
   const nfcScreenReview = document.getElementById('nfcScreenReview');
@@ -239,20 +345,20 @@ export function initTinyacodeMotion(): void {
         }
         if (nfcStatusText) {
           window.clearTimeout(nfcTimer);
-          nfcStatusText.textContent = 'Detectando etiqueta NFC…';
+          nfcStatusText.textContent = nfcStatusText.dataset.detecting || 'Detecting NFC tag…';
           nfcTimer = window.setTimeout(() => {
             nfcStatusText.textContent =
               mode === 'album'
-                ? 'Álbum digital abierto al instante en tu celular'
-                : 'Formulario de reseña listo para calificar';
-          }, 550);
+                ? nfcStatusText.dataset.album || ''
+                : nfcStatusText.dataset.review || '';
+          }, 520);
         }
       },
       { signal },
     );
   });
 
-  // 9. Contact form pre-selection (?servicio=...) + WhatsApp launch + optional GAS CRM lead capture
+  // 9. Contact form pre-selection + WhatsApp launch + optional GAS CRM lead capture
   const contactForm = document.getElementById('contactForm') as HTMLFormElement | null;
   if (contactForm) {
     const serviceSelect = contactForm.querySelector<HTMLSelectElement>('select[name="service"]');
@@ -274,6 +380,7 @@ export function initTinyacodeMotion(): void {
         const message = String(formData.get('message') || '').trim();
         const phone = contactForm.dataset.whatsapp || '51924932128';
         const gasApiUrl = contactForm.dataset.gasApi || '';
+        const isEn = document.documentElement.lang.startsWith('en');
 
         if (gasApiUrl && gasApiUrl.startsWith('http')) {
           fetch(gasApiUrl, {
@@ -293,7 +400,9 @@ export function initTinyacodeMotion(): void {
           }).catch(() => {});
         }
 
-        const text = `Hola Tinyacode, soy ${name}.\nMe interesa: ${service}.\n${message}`;
+        const text = isEn
+          ? `Hi Tinyacode, I'm ${name}.\nI'm interested in: ${service}.\n${message}`
+          : `Hola Tinyacode, soy ${name}.\nMe interesa: ${service}.\n${message}`;
         window.open(`https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       },
       { signal },
@@ -301,4 +410,5 @@ export function initTinyacodeMotion(): void {
   }
 }
 
+document.addEventListener('astro:after-swap', applyStoredTheme);
 document.addEventListener('astro:page-load', initTinyacodeMotion);

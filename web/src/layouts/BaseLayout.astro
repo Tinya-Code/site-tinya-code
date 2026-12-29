@@ -3,36 +3,71 @@ import { ClientRouter } from 'astro:transitions';
 import ScrollProgress from '@atoms/ScrollProgress.astro';
 import Header from '@organisms/Header.astro';
 import Footer from '@organisms/Footer.astro';
+import MobileActionBar from '@organisms/MobileActionBar.astro';
 import WhatsAppFloat from '@organisms/WhatsAppFloat.astro';
 import { SITE_URL } from '@data/site';
 import { getPublicSiteContent } from '@lib/content-service';
+import type { Locale } from '@i18n/types';
+import { getAlternatePath, useTranslations } from '@i18n/ui';
 import '@styles/global.css';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  locale?: Locale;
   schema?: Record<string, unknown>;
+  noindex?: boolean;
+  preloadHero?: boolean;
 }
 
-const { title, description, canonicalPath = Astro.url.pathname, schema } = Astro.props;
-const { settings, services } = await getPublicSiteContent();
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  locale = 'es',
+  schema,
+  noindex = false,
+  preloadHero = false,
+} = Astro.props;
+
+const { settings, services } = await getPublicSiteContent(locale);
+const t = useTranslations(locale);
 const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
+const esUrl = new URL(getAlternatePath(canonicalPath, 'es'), SITE_URL).toString();
+const enUrl = new URL(getAlternatePath(canonicalPath, 'en'), SITE_URL).toString();
 const ogImage = `${SITE_URL}/assets/tinyacode-og.jpg`;
+const ogAlt =
+  locale === 'en'
+    ? 'Tinya, the Andean drum mascot of Tinyacode, web development and digital solutions.'
+    : 'Tinya, mascota tambor andino de Tinyacode, diseño web y soluciones digitales para tu negocio.';
 ---
 <!doctype html>
-<html lang="es-PE" id="top">
+<html lang={locale === 'en' ? 'en' : 'es-PE'} id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#2C1F4D" />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
     <meta name="author" content="Tinyacode" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="es-PE" href={esUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={esUrl} />
+      </>
+    )}
+
     <link rel="icon" href="/assets/tinyacode-mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/tinyacode-logo.png" />
+
+    {preloadHero && (
+      <link rel="preload" as="image" href="/assets/tinyacode-mascota.webp" fetchpriority="high" />
+    )}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,43 +77,59 @@ const ogImage = `${SITE_URL}/assets/tinyacode-og.jpg`;
     />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_PE" />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_PE'} />
+    <meta property="og:locale:alternate" content={locale === 'en' ? 'es_PE' : 'en_US'} />
     <meta property="og:site_name" content={settings.brandName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
 
     {schema && (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     )}
 
+    <!-- Zero-FOUC theme bootstrap -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('tinyacode-theme');
+          const dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch {}
+      })();
+    </script>
+
     <ClientRouter />
   </head>
-  <body class="bg-white text-dark antialiased">
+  <body class="bg-white text-dark antialiased transition-colors duration-200 dark:bg-night dark:text-light">
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
     >
-      Saltar al contenido
+      {t.skipToContent}
     </a>
 
     <ScrollProgress />
-    <Header settings={settings} services={services} currentPath={Astro.url.pathname} />
+    <Header settings={settings} services={services} currentPath={Astro.url.pathname} locale={locale} />
 
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
 
-    <Footer settings={settings} services={services} />
-    <WhatsAppFloat settings={settings} />
+    <Footer settings={settings} services={services} locale={locale} />
+    <MobileActionBar settings={settings} locale={locale} />
+    <WhatsAppFloat settings={settings} locale={locale} />
 
     <script>
       import '../lib/motion';

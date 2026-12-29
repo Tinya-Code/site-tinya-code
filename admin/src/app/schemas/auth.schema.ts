@@ -1,11 +1,8 @@
 import type { AuthSchema } from '@tinya-code/gas-admin-ui';
 
 export const authSchema: AuthSchema = {
-  providers: ['google', 'password'],
-  loginFields: [
-    { key: 'email', type: 'email', required: true },
-    { key: 'password', type: 'password', required: true },
-  ],
+  providers: ['google'],
+  loginFields: [],
   redirectAfterLogin: '/dashboard',
   rememberMe: false,
   firebase: {

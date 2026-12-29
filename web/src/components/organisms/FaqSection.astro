@@ -3,31 +3,35 @@ import Eyebrow from '@atoms/Eyebrow.astro';
 import WaveDivider from '@atoms/WaveDivider.astro';
 import FaqItem from '@molecules/FaqItem.astro';
 import type { FaqItem as FaqType } from '@data/types';
+import type { Locale } from '@i18n/types';
+import { useTranslations } from '@i18n/ui';
 
 interface Props {
   faqs: FaqType[];
+  locale?: Locale;
 }
 
-const { faqs } = Astro.props;
+const { faqs, locale = 'es' } = Astro.props;
+const t = useTranslations(locale);
 ---
-<section id="preguntas" class="bg-white pt-20 sm:pt-28">
-  <div class="mx-auto grid max-w-7xl gap-10 px-5 pb-20 sm:px-8 lg:grid-cols-12 lg:gap-16">
+<section id="preguntas" class="bg-white pt-16 dark:bg-night sm:pt-28">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 pb-16 sm:px-8 sm:pb-20 lg:grid-cols-12 lg:gap-16">
     <div class="lg:col-span-5">
-      <Eyebrow>Preguntas frecuentes</Eyebrow>
-      <h2 class="mt-3 text-3xl font-extrabold leading-[1.06] tracking-tight text-dark sm:text-4xl lg:text-5xl">
-        Resolvemos tus dudas antes de comenzar.
+      <Eyebrow>{t.faq.eyebrow}</Eyebrow>
+      <h2 class="mt-3 text-3xl font-extrabold leading-[1.06] tracking-tight text-dark dark:text-white sm:text-4xl lg:text-5xl">
+        {t.faq.title}
       </h2>
-      <p class="mt-4 max-w-md text-base leading-relaxed text-muted">
-        Si tienes una consulta específica sobre tu proyecto, escríbenos directo y te orientamos sin compromiso.
+      <p class="mt-4 max-w-md text-base leading-relaxed text-muted dark:text-[#C3B6DC]">
+        {t.faq.lead}
       </p>
     </div>
 
-    <div class="border-t border-line lg:col-span-7">
+    <div class="border-t border-line dark:border-white/10 lg:col-span-7">
       {faqs.map((item) => (
         <FaqItem item={item} />
       ))}
     </div>
   </div>
 
-  <WaveDivider fill="#2C1F4D" variant={3} />
+  <WaveDivider fill="#2C1F4D" darkFill="#1E1436" variant={3} />
 </section>

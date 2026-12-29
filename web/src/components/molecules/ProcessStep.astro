@@ -7,10 +7,10 @@ interface Props {
 
 const { step } = Astro.props;
 ---
-<article class="spotlight-card reveal-up group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-  <span class="inline-flex w-fit items-center rounded-xl bg-light px-3 py-1 font-mono text-sm font-extrabold text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+<article class="spotlight-card reveal-up group flex h-full w-[72vw] max-w-[260px] shrink-0 snap-start flex-col rounded-3xl border border-line bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-white/10 dark:bg-night-elevated dark:hover:border-primary/60 sm:w-auto sm:max-w-none">
+  <span class="inline-flex w-fit items-center rounded-xl bg-light px-3 py-1 font-mono text-sm font-extrabold text-primary transition-colors group-hover:bg-primary group-hover:text-white dark:bg-primary/25 dark:text-secondary">
     {step.number}
   </span>
-  <h3 class="mt-6 text-lg font-extrabold text-dark">{step.title}</h3>
-  <p class="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+  <h3 class="mt-6 text-lg font-extrabold text-dark dark:text-white">{step.title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-muted dark:text-[#C3B6DC]">{step.description}</p>
 </article>

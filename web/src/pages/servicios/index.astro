@@ -1,60 +1,18 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Button from '@atoms/Button.astro';
-import Eyebrow from '@atoms/Eyebrow.astro';
-import WaveDivider from '@atoms/WaveDivider.astro';
-import Breadcrumbs from '@molecules/Breadcrumbs.astro';
-import ServicesSection from '@organisms/ServicesSection.astro';
-import ContactSection from '@organisms/ContactSection.astro';
-import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+import ServicesDirectoryView from '@organisms/ServicesDirectoryView.astro';
 import { getPublicSiteContent } from '@lib/content-service';
 import { buildServicesCollectionSchema } from '@lib/seo';
 
-const { settings, services } = await getPublicSiteContent();
+const locale = 'es';
+const { settings, services } = await getPublicSiteContent(locale);
 ---
 <BaseLayout
   title="Servicios digitales para negocios en Perú | Tinyacode"
   description="Conoce los servicios de Tinyacode: diseño web, tiendas online, punto de venta, menú digital QR y experiencias NFC para negocios en Perú."
   canonicalPath="/servicios/"
-  schema={buildServicesCollectionSchema(services)}
+  locale={locale}
+  schema={buildServicesCollectionSchema(services, locale)}
 >
-  <section class="relative overflow-hidden bg-gradient-to-br from-dark-deep via-dark to-[#402375] pt-14 text-white sm:pt-20">
-    <div class="bg-tinya-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
-    <div class="relative z-10 mx-auto max-w-7xl px-5 pb-16 sm:px-8">
-      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Servicios' }]} />
-      <div class="mt-8 grid items-center gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-8">
-          <Eyebrow tone="dark">Catálogo de soluciones</Eyebrow>
-          <h1 class="mt-4 text-4xl font-extrabold leading-[1.03] tracking-tight sm:text-5xl lg:text-6xl">
-            Servicios digitales para hacer avanzar tu negocio.
-          </h1>
-          <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-            Explora nuestras soluciones de desarrollo web, comercio electrónico, sistemas de gestión y experiencias NFC. Cada proyecto se define con alcance y pago único transparente.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <Button href="/#contacto" variant="secondary" size="lg">
-              Cuéntanos tu idea
-              <IconArrowUpRight class="h-4 w-4" />
-            </Button>
-            <Button href="/#proceso" variant="outline-light" size="lg">
-              Ver cómo trabajamos
-            </Button>
-          </div>
-        </div>
-        <div class="mx-auto hidden max-w-[260px] lg:col-span-4 lg:block">
-          <img
-            src="/assets/tinyacode-mascota.webp"
-            alt="Tinya, mascota de Tinyacode"
-            width="480"
-            height="480"
-            class="aspect-square w-full rounded-3xl border border-white/20 object-cover shadow-2xl"
-          />
-        </div>
-      </div>
-    </div>
-    <WaveDivider fill="#FFFFFF" variant={1} />
-  </section>
-
-  <ServicesSection services={services} whatsappNumber={settings.whatsappNumber} showDirectoryLink={false} />
-  <ContactSection settings={settings} services={services} />
+  <ServicesDirectoryView settings={settings} services={services} locale={locale} />
 </BaseLayout>

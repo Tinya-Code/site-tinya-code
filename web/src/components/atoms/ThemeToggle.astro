@@ -1,0 +1,26 @@
+---
+import IconMoon from '@icons/IconMoon.astro';
+import IconSun from '@icons/IconSun.astro';
+import type { Locale } from '@i18n/types';
+import { useTranslations } from '@i18n/ui';
+
+interface Props {
+  locale?: Locale;
+  class?: string;
+}
+
+const { locale = 'es', class: className = '' } = Astro.props;
+const t = useTranslations(locale);
+---
+<button
+  type="button"
+  data-theme-toggle
+  data-label-dark={t.nav.toggleDark}
+  data-label-light={t.nav.toggleLight}
+  aria-label={t.nav.toggleDark}
+  aria-pressed="false"
+  class={`inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-dark transition-[transform,background-color,border-color,color] duration-200 hover:border-primary hover:bg-light hover:text-primary active:scale-95 dark:border-white/15 dark:bg-night-elevated dark:text-secondary dark:hover:border-secondary dark:hover:bg-night-soft ${className}`}
+>
+  <span class="dark:hidden"><IconMoon class="h-4 w-4" /></span>
+  <span class="hidden dark:inline"><IconSun class="h-4 w-4" /></span>
+</button>

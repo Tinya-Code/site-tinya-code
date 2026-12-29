@@ -1,0 +1,60 @@
+---
+import Button from '@atoms/Button.astro';
+import Eyebrow from '@atoms/Eyebrow.astro';
+import WaveDivider from '@atoms/WaveDivider.astro';
+import Breadcrumbs from '@molecules/Breadcrumbs.astro';
+import ServicesSection from '@organisms/ServicesSection.astro';
+import ContactSection from '@organisms/ContactSection.astro';
+import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
+import type { ServiceItem, SiteSettings } from '@data/types';
+import type { Locale } from '@i18n/types';
+import { localizePath, useTranslations } from '@i18n/ui';
+
+interface Props {
+  settings: SiteSettings;
+  services: ServiceItem[];
+  locale: Locale;
+}
+
+const { settings, services, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<section class="relative overflow-hidden bg-gradient-to-br from-dark-deep via-dark to-[#402375] pt-12 text-white dark:from-[#0e091b] dark:via-night-elevated dark:to-[#321b60] sm:pt-20">
+  <div class="bg-tinya-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+    <Breadcrumbs items={[{ label: t.services.breadcrumbHome, href: localizePath('/', locale) }, { label: t.services.breadcrumbServices }]} />
+    <div class="mt-8 grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <Eyebrow tone="dark">{t.services.pageHeroEyebrow}</Eyebrow>
+        <h1 class="hero-stagger-1 mt-4 text-3xl font-extrabold leading-[1.03] tracking-tight sm:text-5xl lg:text-6xl">
+          {t.services.pageHeroTitle}
+        </h1>
+        <p class="hero-stagger-2 mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+          {t.services.pageHeroLead}
+        </p>
+        <div class="hero-stagger-3 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href={localizePath('/#contacto', locale)} variant="secondary" size="lg" magnetic>
+            {t.campaign.primaryCta}
+            <IconArrowUpRight class="h-4 w-4" />
+          </Button>
+          <Button href={localizePath('/#proceso', locale)} variant="outline-light" size="lg">
+            {t.services.pageHeroSecondary}
+          </Button>
+        </div>
+      </div>
+      <div class="mx-auto hidden max-w-[260px] lg:col-span-4 lg:block">
+        <img
+          src="/assets/tinyacode-mascota.webp"
+          alt="Tinya, mascota de Tinyacode"
+          width="480"
+          height="480"
+          class="tilt-card aspect-square w-full rounded-3xl border border-white/20 object-cover shadow-2xl"
+        />
+      </div>
+    </div>
+  </div>
+  <WaveDivider fill="#FFFFFF" darkFill="#140E24" variant={1} />
+</section>
+
+<ServicesSection services={services} whatsappNumber={settings.whatsappNumber} showDirectoryLink={false} locale={locale} />
+<ContactSection settings={settings} services={services} locale={locale} />

@@ -1,7 +1,9 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "./animations.css";
 
 :root {
+  color-scheme: light;
   --color-primary: #8a51df;
   --color-secondary: #fcad2f;
   --color-accent: #f13d49;
@@ -14,6 +16,10 @@
   --color-ink-soft: #4e426d;
   --color-muted: #665b7f;
   --color-border: #e7dae5;
+
+  --color-night: #140e24;
+  --color-night-elevated: #1e1436;
+  --color-night-soft: #241842;
 }
 
 @theme {
@@ -29,6 +35,10 @@
   --color-muted: #665b7f;
   --color-line: #e7dae5;
 
+  --color-night: #140e24;
+  --color-night-elevated: #1e1436;
+  --color-night-soft: #241842;
+
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -37,10 +47,17 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+    interpolate-size: allow-keywords;
     background-color: #ffffff;
     color: var(--color-dark);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: var(--color-night);
+    color: #f9eceb;
   }
 
   body {

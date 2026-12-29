@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroSection from '@organisms/HeroSection.astro';
+import BrandMarqueeSection from '@organisms/BrandMarqueeSection.astro';
+import CampaignBanner from '@organisms/CampaignBanner.astro';
+import SolutionsShowcase from '@organisms/SolutionsShowcase.astro';
+import TestimonialsSection from '@organisms/TestimonialsSection.astro';
+import ServicesSection from '@organisms/ServicesSection.astro';
+import NfcDemoSection from '@organisms/NfcDemoSection.astro';
+import ProcessSection from '@organisms/ProcessSection.astro';
+import TeamStackSection from '@organisms/TeamStackSection.astro';
+import FaqSection from '@organisms/FaqSection.astro';
+import ContactSection from '@organisms/ContactSection.astro';
+import { techStack } from '@data/home';
+import { processStepsEn, teamMembersEn } from '@data/home-en';
+import { getPublicSiteContent } from '@lib/content-service';
+import { buildOrganizationSchema } from '@lib/seo';
+
+const locale = 'en';
+const { settings, services, testimonials, brands, faqs } = await getPublicSiteContent(locale);
+const homeFaqs = faqs.filter((f) => !f.scope || f.scope === 'home');
+---
+<BaseLayout
+  title="Web Development & Digital Solutions in Peru | Tinyacode"
+  description="Custom websites, online stores, POS systems, QR menus, and NFC experiences for businesses in Lima, Peru and remote teams worldwide."
+  canonicalPath="/en/"
+  locale={locale}
+  preloadHero={true}
+  schema={buildOrganizationSchema(settings, locale, homeFaqs)}
+>
+  <HeroSection settings={settings} locale={locale} />
+  <BrandMarqueeSection brands={brands} locale={locale} />
+  <CampaignBanner settings={settings} locale={locale} />
+  <SolutionsShowcase locale={locale} />
+  <TestimonialsSection testimonials={testimonials} whatsappNumber={settings.whatsappNumber} locale={locale} />
+  <ServicesSection services={services} whatsappNumber={settings.whatsappNumber} locale={locale} />
+  <NfcDemoSection locale={locale} />
+  <ProcessSection steps={processStepsEn} locale={locale} />
+  <TeamStackSection members={teamMembersEn} stack={techStack} locale={locale} />
+  <FaqSection faqs={homeFaqs} locale={locale} />
+  <ContactSection settings={settings} services={services} locale={locale} />
+</BaseLayout>

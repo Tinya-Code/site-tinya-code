@@ -1,40 +1,54 @@
 ---
 import BrandLogo from '@atoms/BrandLogo.astro';
 import Button from '@atoms/Button.astro';
+import LanguageSwitch from '@atoms/LanguageSwitch.astro';
+import ThemeToggle from '@atoms/ThemeToggle.astro';
+import SocialLinks from '@molecules/SocialLinks.astro';
 import IconArrowUpRight from '@icons/IconArrowUpRight.astro';
 import IconChevronDown from '@icons/IconChevronDown.astro';
 import IconClose from '@icons/IconClose.astro';
 import IconMenu from '@icons/IconMenu.astro';
 import IconWhatsApp from '@icons/IconWhatsApp.astro';
-import { primaryNav } from '@data/site';
 import { buildWhatsAppUrl, formatPen } from '@lib/format';
 import type { ServiceItem, SiteSettings } from '@data/types';
+import type { Locale } from '@i18n/types';
+import { localizePath, useTranslations } from '@i18n/ui';
 
 interface Props {
   settings: SiteSettings;
   services: ServiceItem[];
   currentPath?: string;
+  locale?: Locale;
 }
 
-const { settings, services, currentPath = '/' } = Astro.props;
+const { settings, services, currentPath = '/', locale = 'es' } = Astro.props;
+const t = useTranslations(locale);
 const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefaultMessage);
+
+const navLinks = [
+  { label: t.nav.solutions, href: localizePath('/#soluciones', locale) },
+  { label: t.nav.reviews, href: localizePath('/#resenas', locale) },
+  { label: t.nav.process, href: localizePath('/#proceso', locale) },
+  { label: t.nav.team, href: localizePath('/#equipo', locale) },
+  { label: t.nav.faq, href: localizePath('/#preguntas', locale) },
+];
 ---
 <!-- Topbar -->
-<div class="bg-dark-deep text-white/90">
-  <div class="mx-auto flex min-h-[38px] max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 text-center text-xs font-medium">
+<div class="bg-dark-deep text-white/90 dark:bg-[#0e091b]">
+  <div class="mx-auto flex min-h-[38px] max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 text-center text-[11px] font-medium sm:text-xs">
     <span class="inline-flex h-2 w-2 shrink-0 rounded-full bg-secondary shadow-[0_0_0_4px_rgba(252,173,47,0.2)]" aria-hidden="true"></span>
     <span>{settings.topbarMessage}</span>
-    <a href="/#contacto" class="inline-flex items-center gap-1 font-bold text-secondary underline decoration-secondary/40 underline-offset-4 transition-colors hover:text-white">
-      Conversemos
+    <a href={localizePath('/#contacto', locale)} class="inline-flex items-center gap-1 font-bold text-secondary underline decoration-secondary/40 underline-offset-4 transition-colors hover:text-white">
+      {t.topbarCta}
       <IconArrowUpRight class="h-3.5 w-3.5" />
     </a>
   </div>
 </div>
 
 <!-- Sticky Glassmorphic Header -->
-<header class="site-header sticky top-0 z-50 border-b border-line/80 bg-white/85 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl transition-[background-color,box-shadow] duration-200">
-  <nav aria-label="Navegación principal" class="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-    <BrandLogo tone="light" href="/" />
+<header class="site-header sticky top-0 z-50 border-b border-line/80 bg-white/85 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl transition-[background-color,box-shadow] duration-200 dark:border-white/10 dark:bg-night/85">
+  <nav aria-label={t.nav.navigationHeading} class="mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:min-h-[76px] sm:px-8">
+    <BrandLogo tone="light" href={localizePath('/', locale)} size="sm" />
 
     <!-- Desktop navigation -->
     <ul class="hidden items-center gap-1 lg:flex">
@@ -44,37 +58,37 @@ const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefault
           type="button"
           aria-expanded="false"
           aria-controls="servicesDropdown"
-          class={`inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full px-4 text-sm font-semibold transition-colors hover:bg-light hover:text-primary ${
-            currentPath.startsWith('/servicios') ? 'text-primary' : 'text-ink-soft'
+          class={`inline-flex min-h-[42px] cursor-pointer items-center gap-1 rounded-full px-4 text-sm font-semibold transition-colors hover:bg-light hover:text-primary dark:hover:bg-night-soft dark:hover:text-secondary ${
+            currentPath.includes('/servicios') ? 'text-primary dark:text-secondary' : 'text-ink-soft dark:text-white/85'
           }`}
         >
-          Servicios
+          {t.nav.services}
           <IconChevronDown class="h-4 w-4 opacity-70" />
         </button>
 
         <div
           id="servicesDropdown"
-          class="absolute left-0 top-full mt-2 hidden w-[560px] rounded-3xl border border-line bg-white p-4 shadow-2xl shadow-dark/15"
+          class="absolute left-0 top-full mt-2 hidden w-[560px] rounded-3xl border border-line bg-white p-4 shadow-2xl shadow-dark/15 dark:border-white/10 dark:bg-night-elevated"
         >
           <div class="mb-3 flex items-center justify-between px-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">Catálogo Tinyacode</span>
-            <a href="/servicios/" class="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
-              Ver todo
+            <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted dark:text-[#C3B6DC]">{t.nav.catalogTitle}</span>
+            <a href={localizePath('/servicios/', locale)} class="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline dark:text-secondary">
+              {t.nav.viewAll}
               <IconArrowUpRight class="h-3.5 w-3.5" />
             </a>
           </div>
           <div class="grid grid-cols-2 gap-2">
             {services.map((service) => (
               <a
-                href={`/servicios/${service.slug}/`}
-                class="group flex items-start gap-3 rounded-2xl p-3 transition-colors hover:bg-light/70"
+                href={localizePath(`/servicios/${service.slug}/`, locale)}
+                class="group flex items-start gap-3 rounded-2xl p-3 transition-colors hover:bg-light/70 dark:hover:bg-night-soft"
               >
-                <span class="inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft px-2 font-mono text-[10px] font-extrabold text-primary-dark transition-colors group-hover:bg-primary group-hover:text-white">
+                <span class="inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft px-2 font-mono text-[10px] font-extrabold text-primary-dark transition-colors group-hover:bg-primary group-hover:text-white dark:bg-primary/25 dark:text-secondary">
                   {service.badge}
                 </span>
                 <span class="min-w-0">
-                  <strong class="block truncate text-sm font-bold text-dark group-hover:text-primary">{service.shortName}</strong>
-                  <small class="block text-xs font-semibold text-muted">{formatPen(service.price)} · Pago único</small>
+                  <strong class="block truncate text-sm font-bold text-dark group-hover:text-primary dark:text-white dark:group-hover:text-secondary">{service.shortName}</strong>
+                  <small class="block text-xs font-semibold text-muted dark:text-[#C3B6DC]">{formatPen(service.price)} · {t.nav.oneTime}</small>
                 </span>
               </a>
             ))}
@@ -82,11 +96,11 @@ const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefault
         </div>
       </li>
 
-      {primaryNav.map((link) => (
+      {navLinks.map((link) => (
         <li>
           <a
             href={link.href}
-            class="inline-flex min-h-[42px] items-center rounded-full px-4 text-sm font-semibold text-ink-soft transition-colors hover:bg-light hover:text-primary"
+            class="inline-flex min-h-[42px] items-center rounded-full px-3.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-light hover:text-primary dark:text-white/85 dark:hover:bg-night-soft dark:hover:text-secondary"
           >
             {link.label}
           </a>
@@ -94,30 +108,31 @@ const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefault
       ))}
     </ul>
 
-    <div class="hidden items-center gap-3 lg:flex">
-      <a
-        href="/#contacto"
-        class="inline-flex min-h-[42px] items-center rounded-full px-4 text-sm font-bold text-dark transition-colors hover:bg-light hover:text-primary"
-      >
-        Cotizar
-      </a>
-      <Button href={waUrl} target="_blank" rel="noopener" variant="primary" size="sm">
+    <div class="hidden items-center gap-2.5 lg:flex">
+      <LanguageSwitch locale={locale} currentPath={currentPath} />
+      <ThemeToggle locale={locale} />
+      <Button href={waUrl} target="_blank" rel="noopener" variant="primary" size="sm" magnetic>
         <IconWhatsApp class="h-4 w-4" />
-        Hablemos
+        {t.nav.talk}
       </Button>
     </div>
 
-    <!-- Mobile toggle -->
-    <button
-      id="menuToggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="mobileDrawer"
-      aria-label="Abrir menú"
-      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl border border-line bg-white text-dark transition-colors hover:border-primary hover:text-primary lg:hidden"
-    >
-      <IconMenu class="h-5 w-5" />
-    </button>
+    <!-- Mobile controls -->
+    <div class="flex items-center gap-2 lg:hidden">
+      <ThemeToggle locale={locale} />
+      <button
+        id="menuToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label={t.nav.openMenu}
+        data-open-label={t.nav.openMenu}
+        data-close-label={t.nav.closeMenu}
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-dark transition-colors hover:border-primary hover:text-primary dark:border-white/15 dark:bg-night-elevated dark:text-white"
+      >
+        <IconMenu class="h-5 w-5" />
+      </button>
+    </div>
   </nav>
 </header>
 
@@ -127,58 +142,68 @@ const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefault
   class="fixed inset-0 z-[70] hidden bg-dark/60 backdrop-blur-sm lg:hidden"
   role="dialog"
   aria-modal="true"
-  aria-label="Menú de navegación"
+  aria-label={t.nav.navigationHeading}
 >
-  <div class="ml-auto flex h-full w-full max-w-sm flex-col bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl">
-    <div class="flex items-center justify-between border-b border-line pb-4">
-      <BrandLogo tone="light" size="sm" href="/" />
+  <div class="drawer-panel ml-auto flex h-full w-full max-w-sm flex-col bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] shadow-2xl dark:bg-night-elevated">
+    <div class="flex items-center justify-between border-b border-line pb-4 dark:border-white/10">
+      <BrandLogo tone="light" size="sm" href={localizePath('/', locale)} />
       <button
         type="button"
-        aria-label="Cerrar menú"
+        aria-label={t.nav.closeMenu}
         onclick="document.getElementById('menuToggle')?.click()"
-        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl border border-line text-dark"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line text-dark dark:border-white/15 dark:text-white"
       >
         <IconClose class="h-5 w-5" />
       </button>
     </div>
 
+    <div class="mt-4 flex items-center justify-between rounded-2xl bg-light/70 p-3 dark:bg-night-soft">
+      <span class="text-xs font-bold text-ink-soft dark:text-white/80">ES / EN</span>
+      <LanguageSwitch locale={locale} currentPath={currentPath} />
+    </div>
+
     <div class="mt-5 flex-1 overflow-y-auto">
-      <p class="px-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">Navegación</p>
+      <p class="px-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted dark:text-[#C3B6DC]">{t.nav.navigationHeading}</p>
       <ul class="mt-2 space-y-1">
         <li>
-          <a href="/servicios/" class="flex min-h-[46px] items-center justify-between rounded-xl px-3 text-base font-bold text-dark hover:bg-light hover:text-primary">
-            Todos los servicios
-            <IconArrowUpRight class="h-4 w-4 text-primary" />
+          <a href={localizePath('/servicios/', locale)} class="flex min-h-[46px] items-center justify-between rounded-xl px-3 text-base font-bold text-dark hover:bg-light hover:text-primary dark:text-white dark:hover:bg-night-soft dark:hover:text-secondary">
+            {t.nav.allServices}
+            <IconArrowUpRight class="h-4 w-4 text-primary dark:text-secondary" />
           </a>
         </li>
-        {primaryNav.map((link) => (
+        {navLinks.map((link) => (
           <li>
-            <a href={link.href} class="flex min-h-[46px] items-center rounded-xl px-3 text-base font-semibold text-ink-soft hover:bg-light hover:text-primary">
+            <a href={link.href} class="flex min-h-[46px] items-center rounded-xl px-3 text-base font-semibold text-ink-soft hover:bg-light hover:text-primary dark:text-white/85 dark:hover:bg-night-soft dark:hover:text-secondary">
               {link.label}
             </a>
           </li>
         ))}
       </ul>
 
-      <p class="mt-6 px-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted">Planes rápidos</p>
+      <p class="mt-6 px-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted dark:text-[#C3B6DC]">{t.nav.quickPlans}</p>
       <div class="mt-2 grid grid-cols-1 gap-1.5">
         {services.map((service) => (
           <a
-            href={`/servicios/${service.slug}/`}
-            class="flex items-center justify-between rounded-xl border border-line/70 px-3 py-2.5 text-sm font-semibold text-dark hover:border-primary/40 hover:bg-light/60"
+            href={localizePath(`/servicios/${service.slug}/`, locale)}
+            class="flex items-center justify-between rounded-xl border border-line/70 px-3 py-2.5 text-sm font-semibold text-dark hover:border-primary/40 hover:bg-light/60 dark:border-white/10 dark:text-white dark:hover:bg-night-soft"
           >
             <span>{service.shortName}</span>
-            <span class="font-mono text-xs font-bold text-primary-dark">{formatPen(service.price)}</span>
+            <span class="font-mono text-xs font-bold text-primary-dark dark:text-secondary">{formatPen(service.price)}</span>
           </a>
         ))}
       </div>
+
+      <div class="mt-6 px-2">
+        <p class="mb-2.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted dark:text-[#C3B6DC]">{t.nav.followUs}</p>
+        <SocialLinks settings={settings} tone="light" size="sm" />
+      </div>
     </div>
 
-    <div class="mt-5 flex flex-col gap-2.5 border-t border-line pt-4">
-      <Button href="/#contacto" variant="outline" class="w-full">Cotizar proyecto</Button>
+    <div class="mt-5 flex flex-col gap-2.5 border-t border-line pt-4 dark:border-white/10">
+      <Button href={localizePath('/#contacto', locale)} variant="outline" class="w-full">{t.nav.quoteProject}</Button>
       <Button href={waUrl} target="_blank" rel="noopener" variant="primary" class="w-full">
         <IconWhatsApp class="h-4 w-4" />
-        Escribir por WhatsApp
+        {t.nav.writeWhatsApp}
       </Button>
     </div>
   </div>

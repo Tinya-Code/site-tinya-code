@@ -2054,6 +2054,38 @@
             "unique": false,
             "secret": false
           },
+          "facebookUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "tiktokUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "youtubeUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
+          "instagramUrl": {
+            "type": "string",
+            "required": false,
+            "primary": false,
+            "auto": false,
+            "unique": false,
+            "secret": false
+          },
           "campaignTitle": {
             "type": "string",
             "required": false,
@@ -2122,6 +2154,10 @@
           "whatsappDefaultMessage",
           "contactEmail",
           "locationText",
+          "facebookUrl",
+          "tiktokUrl",
+          "youtubeUrl",
+          "instagramUrl",
           "campaignTitle",
           "campaignDescription",
           "activeBanner",
@@ -2706,7 +2742,7 @@
       "source": "manual"
     },
     {
-      "name": "FIREBASE_WEB_API_KEY",
+      "name": "FIREBASE_API_KEY",
       "note": "Firebase Web API Key for ID token verification",
       "source": "manual"
     },
@@ -2744,9 +2780,9 @@
     ],
     "usersResource": "users",
     "firebase": {
-      "apiKey": "",
-      "projectId": "",
-      "requireEmailVerified": false
+      "apiKey": "AIzaSyAcq81ApfM4iaClD3fi_CADgHKE1msU-lg",
+      "projectId": "tinyacode-page",
+      "requireEmailVerified": true
     },
     "session": {
       "secretProp": "AUTH_SECRET",

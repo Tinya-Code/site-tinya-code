@@ -1,38 +1,43 @@
 ---
 import Eyebrow from '@atoms/Eyebrow.astro';
 import ContactForm from '@molecules/ContactForm.astro';
+import SocialLinks from '@molecules/SocialLinks.astro';
 import IconMail from '@icons/IconMail.astro';
 import IconMapPin from '@icons/IconMapPin.astro';
 import IconWhatsApp from '@icons/IconWhatsApp.astro';
 import { buildWhatsAppUrl } from '@lib/format';
 import type { ServiceItem, SiteSettings } from '@data/types';
+import type { Locale } from '@i18n/types';
+import { useTranslations } from '@i18n/ui';
 
 interface Props {
   settings: SiteSettings;
   services: ServiceItem[];
+  locale?: Locale;
 }
 
-const { settings, services } = Astro.props;
+const { settings, services, locale = 'es' } = Astro.props;
+const t = useTranslations(locale);
 const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefaultMessage);
 ---
-<section id="contacto" class="bg-dark py-20 text-white sm:py-28">
+<section id="contacto" class="bg-dark py-16 text-white dark:bg-night-elevated sm:py-28">
   <div class="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-12">
     <div class="lg:col-span-5">
-      <Eyebrow tone="dark">Hagamos que suceda</Eyebrow>
+      <Eyebrow tone="dark">{t.contact.eyebrow}</Eyebrow>
       <h2 class="mt-3 text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">
-        Tu siguiente paso empieza con una conversación.
+        {t.contact.title}
       </h2>
       <p class="mt-4 text-base leading-relaxed text-white/80">
-        Cuéntanos qué tienes en mente. Revisaremos tu idea y te orientaremos sobre la solución adecuada para tu negocio.
+        {t.contact.lead}
       </p>
 
-      <div class="mt-9 space-y-5 text-sm">
+      <div class="mt-8 space-y-5 text-sm">
         <div class="flex items-start gap-3">
           <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-secondary">
             <IconWhatsApp class="h-5 w-5" />
           </span>
           <div>
-            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-white/60">WhatsApp</span>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-white/60">{t.contact.whatsappLabel}</span>
             <a href={waUrl} target="_blank" rel="noopener" class="font-bold text-secondary hover:underline">
               +{settings.whatsappNumber.replace(/\D/g, '')}
             </a>
@@ -44,7 +49,7 @@ const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefault
             <IconMail class="h-5 w-5" />
           </span>
           <div>
-            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-white/60">Correo</span>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-white/60">{t.contact.emailLabel}</span>
             <a href={`mailto:${settings.contactEmail}`} class="font-bold text-white hover:text-secondary hover:underline">
               {settings.contactEmail}
             </a>
@@ -56,15 +61,20 @@ const waUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefault
             <IconMapPin class="h-5 w-5" />
           </span>
           <div>
-            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-white/60">Ubicación</span>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-white/60">{t.contact.locationLabel}</span>
             <span class="font-semibold text-white/90">{settings.locationText}</span>
           </div>
+        </div>
+
+        <div class="pt-2">
+          <span class="mb-2.5 block text-[11px] font-extrabold uppercase tracking-wider text-white/60">{t.contact.socialLabel}</span>
+          <SocialLinks settings={settings} tone="dark" />
         </div>
       </div>
     </div>
 
     <div class="lg:col-span-7">
-      <ContactForm services={services} whatsappNumber={settings.whatsappNumber} />
+      <ContactForm services={services} whatsappNumber={settings.whatsappNumber} locale={locale} />
     </div>
   </div>
 </section>
